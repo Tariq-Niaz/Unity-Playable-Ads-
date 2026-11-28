@@ -1,12 +1,23 @@
-# 🎮 Unity Playable Ads Portfolio
+# 🎮 Tariq Niaz — Playable Ads Portfolio & Custom Luna Converter Studio
 
-A curated collection of high-performance interactive playable ads developed with Unity WebGL & HTML5. Fully optimized for cross-network ad networks (IronSource, AppLovin, Mintegral, Unity Ads, TikTok, Google Ads) with sub-second load times and orientation management.
+A curated showcase of **24 high-converting interactive playable ads** built with **Unity Playworks (Luna)**, WebGL, and HTML5—paired with **PlayableKit Studio**, a custom multi-platform playable converter, live device previewer, CTA store link swapper, and End-Card icon & title editor.
 
-🌐 **Live Interactive Showcase**: [https://tariq-niaz.github.io/Unity-Playable-Ads-/](https://tariq-niaz.github.io/Unity-Playable-Ads-/)
+🌐 **Live Interactive Portfolio**: [https://tariq-niaz.github.io/Unity-Playable-Ads-/](https://tariq-niaz.github.io/Unity-Playable-Ads-/)
 
 ---
 
-### 🕹️ Featured Playable Ads
+## ⚡ Custom Tooling: PlayableKit — Luna Playable Converter & End-Card Studio
+
+Built from scratch to streamline playable ad production and UA scaling without reopening Unity source projects:
+
+- **🌐 1-to-14+ Ad Platform Conversion**: Converts a single Unity Luna export into ready-to-upload packages for **AppLovin, Google Ads (DV360), Meta (Facebook/Instagram), Mintegral (Playturbo), Unity Ads, TikTok, ironSource, Liftoff (Vungle), Pangle, Moloco, Snapchat, Chartboost, Digital Turbine, and InMobi**.
+- **📱 Live Interactive Playable Preview**: Built-in iPhone & iPad simulator with Portrait/Landscape switching, instant frame reload, pre-flight size validation, and real-time CTA click & lifecycle monitoring.
+- **🔗 Instant Store Link & CTA Swapper**: Scans compiled `.html` and `.zip` playable builds to detect and swap Android Google Play & iOS App Store URLs across `MRAID`, `DAPI`, `ExitApi`, `FbPlayableAd`, `window.install()`, and `Luna.Unity.Playable` hooks.
+- **🎨 End-Card Icon & Title Customizer**: Directly replace the **App Icon** and edit the **Game Title / CTA Text** on the playable's End Card inside compiled builds for rapid A/B testing, regional launches, and publisher rebranding.
+
+---
+
+## 🕹️ Featured Playable Ads (24 Live Creatives)
 
 | # | Playable Ad | Orientation | Genre / Mechanics |
 | :---: | :--- | :---: | :--- |
@@ -37,16 +48,14 @@ A curated collection of high-performance interactive playable ads developed with
 
 ---
 
-### ✨ Showcase Features
+## 🛡️ Architecture & Security
 
-- **📱 Smart Cross-Platform Simulator**:
-  - **Desktop / Mac / PC**: Runs in an interactive preview frame (adaptive mobile phone frame for portrait games and widescreen frame for landscape games) without device rotation prompts.
-  - **Mobile / Phones**: Launches directly in true fullscreen with device orientation detection.
-- **🛡️ Encrypted Asset Vault & Source Protection**: All creative assets are compiled and encrypted in protected binary vaults (`.dat`) with dynamic in-memory Blob execution and domain locking. Raw HTML sources are kept private.
-- **⚡ Zero-Lag Loading**: Self-contained single-file creative bundles.
+- **Adaptive Device Simulator**: Desktop visitors preview playables inside hardware-styled portrait phone or widescreen landscape frames without orientation interruptions; mobile devices launch directly in true fullscreen with orientation detection.
+- **Encrypted Binary Vault (`.dat`)**: All 24 creatives are encrypted and executed via ephemeral in-memory Blob URLs with domain locking.
 
 ---
 
-### 👤 Author
-**Tariq Niaz**  
-GitHub: [@Tariq-Niaz](https://github.com/Tariq-Niaz)
+## 👤 Author & Contact
+**Tariq Niaz** — Playable Ads & AdTech Engineer  
+📧 Email: [tariqniaz376@gmail.com](mailto:tariqniaz376@gmail.com)  
+💻 GitHub: [@Tariq-Niaz](https://github.com/Tariq-Niaz)
