@@ -6,26 +6,26 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tariq Niaz — Playable Ads &amp; Unity Engineer</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4f4f6' font-family='system-ui,sans-serif' font-weight='700' font-size='26' letter-spacing='-1'%3ETN%3C/text%3E%3C/svg%3E">
-    <meta name="description" content="Portfolio of Tariq Niaz — Playable Ads Developer & Unity Engineer specializing in Unity Playworks (Luna), WebGL optimization, and custom multi-network ad tooling.">
+    <title>Tariq Niaz | Playable Ads Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070a14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='24'%3ETN%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <style>
         :root {
-            --bg: #060608;
-            --bg-elevated: #0c0c10;
-            --surface: #101116;
-            --surface-2: #16171e;
-            --border: rgba(255, 255, 255, 0.07);
-            --border-strong: rgba(255, 255, 255, 0.15);
-            --text: #f4f4f6;
-            --text-secondary: #9898a6;
-            --text-muted: #565663;
-            --accent: #ffffff;
-            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --bg-dark: #060913;
+            --card-bg: rgba(16, 22, 38, 0.72);
+            --card-bg-hover: rgba(21, 29, 50, 0.88);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-landscape: #22d3ee;
+            --accent-portrait: #f472b6;
+            --indigo: #6366f1;
+            --indigo-bright: #818cf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #0ea5e9 100%);
             --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * {
@@ -36,27 +36,19 @@
             user-select: none;
         }
 
-        input, textarea {
-            -webkit-user-select: text;
-            user-select: text;
-        }
-
         html {
             scroll-behavior: smooth;
-            background-color: var(--bg);
-            color: var(--text);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            background-color: var(--bg-dark);
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
+            -webkit-font-smoothing: antialiased;
         }
 
         body.ad-active {
@@ -64,1448 +56,757 @@
             height: 100vh !important;
         }
 
-        /* Subtle Ambient Light Beams & Tactile Grain */
-        .ambient-canvas {
+        /* Animated Ambient Aurora Background */
+        .bg-canvas {
             position: fixed;
             inset: 0;
-            pointer-events: none;
             z-index: 0;
+            pointer-events: none;
             overflow: hidden;
         }
 
-        .ambient-orb {
+        .aurora {
             position: absolute;
             border-radius: 50%;
             filter: blur(110px);
-            opacity: 0.32;
             will-change: transform;
-            animation: driftOrb 22s ease-in-out infinite alternate;
         }
 
-        .ambient-orb.one {
-            width: 640px;
-            height: 440px;
-            top: -180px;
-            left: 14%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, transparent 70%);
+        .aurora-1 {
+            width: 620px;
+            height: 620px;
+            top: -220px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, transparent 70%);
+            animation: floatAurora1 18s ease-in-out infinite alternate;
         }
 
-        .ambient-orb.two {
-            width: 560px;
-            height: 520px;
-            top: 28%;
+        .aurora-2 {
+            width: 580px;
+            height: 580px;
+            bottom: -180px;
             right: -120px;
-            background: radial-gradient(circle, rgba(148, 163, 184, 0.08) 0%, transparent 70%);
-            animation-duration: 28s;
-            animation-direction: alternate-reverse;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.16) 0%, transparent 70%);
+            animation: floatAurora2 22s ease-in-out infinite alternate;
         }
 
-        @keyframes driftOrb {
+        .aurora-3 {
+            width: 520px;
+            height: 520px;
+            top: 38%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.11) 0%, transparent 70%);
+            animation: floatAurora3 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatAurora1 {
             0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(40px, 30px, 0) scale(1.08); }
+            100% { transform: translate3d(90px, 60px, 0) scale(1.12); }
         }
 
-        .noise-overlay {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0.028;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        @keyframes floatAurora2 {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(-80px, -70px, 0) scale(1.14); }
         }
 
-        main, header, footer {
+        @keyframes floatAurora3 {
+            0% { transform: translate3d(-50%, 0, 0) scale(0.95); }
+            100% { transform: translate3d(-44%, -50px, 0) scale(1.1); }
+        }
+
+        .page-content {
             position: relative;
             z-index: 2;
         }
 
-        .container {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 28px;
-        }
-
-        .mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .serif-italic {
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-style: italic;
-            font-weight: 400;
-        }
-
         /* -------------------------------------------------------------
-           BLUR-TO-SHARP ENTRANCE & SCROLL CHOREOGRAPHY
+           ENTRANCE & SCROLL REVEAL ANIMATIONS
         ------------------------------------------------------------- */
-        @keyframes heroReveal {
+        @keyframes fadeSlideUp {
             0% {
                 opacity: 0;
-                filter: blur(10px);
-                transform: translate3d(0, 22px, 0);
+                transform: translate3d(0, 22px, 0) scale(0.98);
+                filter: blur(6px);
             }
             100% {
                 opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
                 filter: blur(0);
-                transform: translate3d(0, 0, 0);
             }
         }
 
-        .hero-anim {
+        .intro-anim {
             opacity: 0;
-            animation: heroReveal 0.95s var(--ease-out-expo) forwards;
+            animation: fadeSlideUp 0.85s var(--ease-out) forwards;
         }
-        .delay-1 { animation-delay: 0.06s; }
-        .delay-2 { animation-delay: 0.14s; }
-        .delay-3 { animation-delay: 0.22s; }
-        .delay-4 { animation-delay: 0.30s; }
+        .d-1 { animation-delay: 0.05s; }
+        .d-2 { animation-delay: 0.13s; }
+        .d-3 { animation-delay: 0.21s; }
+        .d-4 { animation-delay: 0.29s; }
 
-        .reveal {
+        .reveal-section {
             opacity: 0;
-            filter: blur(8px);
-            transform: translate3d(0, 24px, 0);
-            transition: opacity 0.85s var(--ease-out-expo),
-                        filter 0.85s var(--ease-out-expo),
-                        transform 0.85s var(--ease-out-expo);
-            will-change: opacity, filter, transform;
+            transform: translate3d(0, 28px, 0);
+            transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
         }
 
-        .reveal.is-visible {
+        .reveal-section.visible {
             opacity: 1;
-            filter: blur(0);
             transform: translate3d(0, 0, 0);
         }
 
         /* -------------------------------------------------------------
-           FLOATING GLASS NAVIGATION
+           FLOATING GLASS TOPBAR
         ------------------------------------------------------------- */
-        .nav-wrap {
+        .top-nav-wrap {
             position: sticky;
-            top: 18px;
-            z-index: 900;
-            padding: 0 20px;
-            margin-top: 18px;
+            top: 16px;
+            z-index: 800;
+            padding: 16px 20px 0;
         }
 
-        .nav-bar {
-            max-width: 960px;
+        .top-nav {
+            max-width: 1160px;
             margin: 0 auto;
-            height: 54px;
-            padding: 0 8px 0 16px;
-            background: rgba(14, 15, 20, 0.72);
+            height: 58px;
+            padding: 0 10px 0 20px;
+            background: rgba(12, 17, 30, 0.72);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: 999px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
         }
 
-        .nav-brand {
+        .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             text-decoration: none;
-            color: var(--text);
+            color: #fff;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: -0.02em;
         }
 
-        .monogram {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: #f4f4f6;
-            color: #060608;
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: var(--primary-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 0.72rem;
-            letter-spacing: -0.03em;
-        }
-
-        .nav-name {
-            font-size: 0.88rem;
-            font-weight: 600;
-            letter-spacing: -0.015em;
-        }
-
-        .nav-sep {
-            color: var(--text-muted);
-            font-weight: 300;
-        }
-
-        .nav-role {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 2px;
+            gap: 4px;
         }
 
         .nav-links a {
-            color: var(--text-secondary);
             text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 500;
-            padding: 7px 13px;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 8px 15px;
             border-radius: 999px;
-            transition: color 0.2s ease, background 0.2s ease;
+            transition: color 0.22s ease, background 0.22s ease;
         }
 
         .nav-links a:hover {
-            color: var(--text);
+            color: #fff;
             background: rgba(255, 255, 255, 0.06);
         }
 
-        .nav-cta {
+        .nav-contact-btn {
             text-decoration: none;
-            background: var(--text);
-            color: var(--bg);
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-size: 0.83rem;
+            font-weight: 700;
+            padding: 9px 18px;
             border-radius: 999px;
-            transition: transform 0.2s var(--ease-out-expo), opacity 0.2s ease;
+            transition: all 0.25s var(--ease-out);
         }
 
-        .nav-cta:hover {
-            transform: scale(1.03);
-            opacity: 0.92;
+        .nav-contact-btn:hover {
+            background: #fff;
+            color: #060913;
+            transform: translateY(-1px);
         }
 
         /* -------------------------------------------------------------
-           EDITORIAL HERO
+           HERO HEADER & LIQUID FILTER TABS
         ------------------------------------------------------------- */
         .hero {
-            padding: 92px 0 76px;
-        }
-
-        .hero-meta-row {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.025);
-            margin-bottom: 28px;
-        }
-
-        .pulse-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #e4e4e7;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
-            animation: softPulse 2.4s ease-in-out infinite;
-        }
-
-        @keyframes softPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.8); }
-        }
-
-        .hero-meta-text {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.73rem;
-            color: var(--text-secondary);
-            letter-spacing: 0.02em;
+            text-align: center;
+            padding: 58px 20px 30px;
+            max-width: 820px;
+            margin: 0 auto;
         }
 
         .hero h1 {
-            font-size: clamp(2.5rem, 5.4vw, 4.45rem);
-            font-weight: 600;
-            letter-spacing: -0.04em;
-            line-height: 1.05;
-            max-width: 920px;
-            color: var(--text);
-            margin-bottom: 26px;
+            font-size: clamp(2.2rem, 4.5vw, 3.35rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.12;
+            background: linear-gradient(135deg, #ffffff 15%, #c7d2fe 65%, #67e8f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
         }
 
-        .hero h1 .serif-italic {
-            font-size: 1.08em;
-            color: #d4d4dc;
-            font-weight: 400;
-            padding: 0 4px;
-        }
-
-        .hero-desc {
-            font-size: 1.08rem;
-            color: var(--text-secondary);
-            max-width: 650px;
-            line-height: 1.72;
-            font-weight: 400;
-            margin-bottom: 36px;
-        }
-
-        .hero-desc strong {
-            color: var(--text);
-            font-weight: 500;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 64px;
-        }
-
-        .btn-solid {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            background: var(--text);
-            color: var(--bg);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            padding: 12px 22px;
-            border-radius: 999px;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
-        }
-
-        .btn-solid:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(255, 255, 255, 0.14);
-        }
-
-        .btn-ghost {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            background: rgba(255, 255, 255, 0.03);
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 500;
-            padding: 12px 22px;
-            border-radius: 999px;
-            border: 1px solid var(--border-strong);
-            cursor: pointer;
-            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
-        }
-
-        .btn-ghost:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.28);
-            transform: translateY(-2px);
-        }
-
-        .btn-icon {
-            width: 15px;
-            height: 15px;
-            transition: transform 0.25s var(--ease-out-expo);
-        }
-
-        .btn-solid:hover .btn-icon,
-        .btn-ghost:hover .btn-icon {
-            transform: translateX(2px);
-        }
-
-        /* Architectural Spec Strip */
-        .spec-strip {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .spec-cell {
-            padding: 22px 20px 22px 0;
-            border-right: 1px solid var(--border);
-        }
-
-        .spec-cell:not(:first-child) {
-            padding-left: 24px;
-        }
-
-        .spec-cell:last-child {
-            border-right: none;
-        }
-
-        .spec-kicker {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.69rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+        .hero p {
             color: var(--text-muted);
-            display: block;
-            margin-bottom: 6px;
+            font-size: 1.04rem;
+            line-height: 1.65;
+            max-width: 600px;
+            margin: 0 auto 30px;
         }
 
-        .spec-value {
-            font-size: 0.94rem;
-            font-weight: 500;
-            color: var(--text);
-            letter-spacing: -0.01em;
-        }
-
-        /* -------------------------------------------------------------
-           SECTION HEADINGS
-        ------------------------------------------------------------- */
-        .section {
-            padding: 84px 0;
-        }
-
-        .section-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 36px;
-        }
-
-        .section-index {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .section-title {
-            font-size: clamp(1.75rem, 3vw, 2.4rem);
-            font-weight: 600;
-            letter-spacing: -0.03em;
-            line-height: 1.15;
-            color: var(--text);
-        }
-
-        .section-subtitle {
-            color: var(--text-secondary);
-            font-size: 0.96rem;
-            max-width: 560px;
-            margin-top: 8px;
-        }
-
-        /* -------------------------------------------------------------
-           SLIDING PILL FILTER BAR & SEARCH
-        ------------------------------------------------------------- */
-        .controls-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            margin-bottom: 16px;
-        }
-
-        .sliding-tabs {
+        /* Sliding Glass Filter Pill */
+        .filter-bar {
+            display: inline-flex;
             position: relative;
-            display: inline-flex;
-            align-items: center;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
+            background: rgba(15, 21, 36, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: 999px;
-            padding: 4px;
+            padding: 5px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
         }
 
-        .tab-glider {
+        .filter-pill-slider {
             position: absolute;
-            top: 4px;
-            bottom: 4px;
-            left: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            top: 5px;
+            bottom: 5px;
+            left: 5px;
             border-radius: 999px;
-            transition: transform 0.38s var(--ease-out-expo), width 0.38s var(--ease-out-expo);
-            pointer-events: none;
+            background: var(--primary-gradient);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.42);
+            transition: transform 0.42s var(--ease-out), width 0.42s var(--ease-out);
             z-index: 0;
         }
 
-        .tab-btn {
+        .filter-btn {
             position: relative;
             z-index: 1;
-            background: none;
-            border: none;
-            color: var(--text-secondary);
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 500;
-            padding: 7px 16px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: color 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .tab-btn.active {
-            color: var(--text);
-        }
-
-        .search-wrap {
-            position: relative;
-            width: 260px;
-        }
-
-        .search-wrap svg {
-            position: absolute;
-            left: 13px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 14px;
-            height: 14px;
-            color: var(--text-muted);
-            pointer-events: none;
-        }
-
-        .search-wrap input {
-            width: 100%;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 8px 16px 8px 35px;
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.82rem;
-            outline: none;
-            transition: border-color 0.25s ease, background 0.25s ease;
-        }
-
-        .search-wrap input::placeholder {
-            color: var(--text-muted);
-        }
-
-        .search-wrap input:focus {
-            border-color: rgba(255, 255, 255, 0.28);
-            background: var(--surface);
-        }
-
-        .sub-filter-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 28px;
-        }
-
-        .genre-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .genre-chip {
             background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
+            border: none;
+            color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.76rem;
-            font-weight: 500;
-            padding: 5px 13px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 8px 20px;
             border-radius: 999px;
             cursor: pointer;
-            transition: all 0.22s ease;
+            transition: color 0.25s ease;
         }
 
-        .genre-chip:hover {
-            color: var(--text);
-            border-color: var(--border-strong);
+        .filter-btn.active {
+            color: #ffffff;
         }
 
-        .genre-chip.active {
-            background: var(--text);
-            color: var(--bg);
-            border-color: var(--text);
-        }
-
-        .count-readout {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--text-muted);
+        .filter-btn:hover:not(.active) {
+            color: #e2e8f0;
         }
 
         /* -------------------------------------------------------------
-           CURSOR-SPOTLIGHT PLAYABLE CARDS GRID
+           PLAYABLE CARDS GRID (CLASSIC CLEAN CARD ELEVATED)
         ------------------------------------------------------------- */
-        .cards-grid {
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
+            gap: 22px;
+            padding: 18px 20px 56px;
         }
 
-        .p-card {
-            --mouse-x: 50%;
-            --mouse-y: 0%;
+        .card {
+            --mx: 50%;
+            --my: 0%;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             position: relative;
-            background: var(--surface);
-            border-radius: 18px;
-            padding: 1px;
-            cursor: pointer;
-            transition: transform 0.42s var(--ease-out-expo), opacity 0.35s ease;
-            will-change: transform;
+            overflow: hidden;
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+            transition: transform 0.38s var(--ease-out),
+                        border-color 0.32s ease,
+                        background 0.32s ease,
+                        box-shadow 0.38s var(--ease-out),
+                        opacity 0.55s var(--ease-out);
+            will-change: transform, opacity;
         }
 
-        /* Specular Cursor-Tracking Border Highlight */
-        .p-card::before {
+        .card.card-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .card.card-hidden {
+            display: none !important;
+        }
+
+        /* Top Specular Shimmer Line */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            pointer-events: none;
+        }
+
+        /* Cursor-Tracking Soft Spotlight */
+        .card::after {
             content: '';
             position: absolute;
             inset: 0;
-            border-radius: 18px;
             background: radial-gradient(
-                440px circle at var(--mouse-x) var(--mouse-y),
-                rgba(255, 255, 255, 0.24),
-                rgba(255, 255, 255, 0.05) 40%,
-                rgba(255, 255, 255, 0.04) 100%
-            );
-            pointer-events: none;
-            z-index: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        /* Soft Inner Surface Glow Tracking Cursor */
-        .p-card::after {
-            content: '';
-            position: absolute;
-            inset: 1px;
-            border-radius: 17px;
-            background: radial-gradient(
-                360px circle at var(--mouse-x) var(--mouse-y),
-                rgba(255, 255, 255, 0.045),
-                transparent 55%
+                320px circle at var(--mx) var(--my),
+                rgba(129, 140, 248, 0.13),
+                transparent 60%
             );
             opacity: 0;
             transition: opacity 0.35s ease;
             pointer-events: none;
-            z-index: 2;
         }
 
-        .p-card:hover {
-            transform: translate3d(0, -4px, 0);
+        .card:hover {
+            transform: translate3d(0, -7px, 0);
+            background: var(--card-bg-hover);
+            border-color: rgba(129, 140, 248, 0.42);
+            box-shadow: 0 22px 38px -12px rgba(0, 0, 0, 0.68),
+                        0 0 28px 0 rgba(99, 102, 241, 0.18);
         }
 
-        .p-card:hover::after {
+        .card:hover::after {
             opacity: 1;
         }
 
-        .p-card.filtered-out {
-            display: none !important;
-        }
-
-        .p-card-inner {
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
             position: relative;
             z-index: 1;
-            background: linear-gradient(180deg, #111218 0%, #0b0c10 100%);
-            border-radius: 17px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
         }
 
-        /* Minimalist Blueprint Viewport inside each card */
-        .p-stage {
-            height: 146px;
-            position: relative;
-            background:
-                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.035) 0%, transparent 70%),
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 22px 22px, 22px 22px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        .card-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--indigo-bright);
+            background: rgba(99, 102, 241, 0.14);
+            border: 1px solid rgba(99, 102, 241, 0.22);
+            padding: 2px 8px;
+            border-radius: 7px;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+
+        .card h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
             display: flex;
             align-items: center;
-            justify-content: center;
-            overflow: hidden;
+            color: #ffffff;
         }
 
-        .p-num {
-            position: absolute;
-            top: 13px;
-            left: 15px;
-            font-family: 'JetBrains Mono', monospace;
+        .badge {
             font-size: 0.7rem;
-            color: var(--text-muted);
-            transition: color 0.25s ease;
-        }
-
-        .p-card:hover .p-num {
-            color: var(--text-secondary);
-        }
-
-        .p-orient {
-            position: absolute;
-            top: 12px;
-            right: 14px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 3px 9px;
+            font-weight: 700;
+            padding: 4px 10px;
             border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
-        /* Miniature Device Silhouette + Animated Vector Emblem */
-        .mini-device {
-            border: 1.5px solid rgba(255, 255, 255, 0.18);
-            background: rgba(6, 6, 8, 0.72);
+        .badge.landscape {
+            background: rgba(34, 211, 238, 0.13);
+            color: var(--accent-landscape);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        .badge.portrait {
+            background: rgba(244, 114, 182, 0.13);
+            color: var(--accent-portrait);
+            border: 1px solid rgba(244, 114, 182, 0.3);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.55;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .play-btn {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 14px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.93rem;
+            cursor: pointer;
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.34);
+            transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-            transition: transform 0.5s var(--ease-out-expo), border-color 0.35s ease, box-shadow 0.35s ease;
+            gap: 8px;
+            overflow: hidden;
         }
 
-        .mini-device.portrait {
-            width: 56px;
-            height: 94px;
-            border-radius: 11px;
+        /* Light Sweep Sheen Across Play Button on Card Hover */
+        .play-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -110%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s var(--ease-out);
         }
 
-        .mini-device.landscape {
-            width: 114px;
-            height: 66px;
-            border-radius: 10px;
+        .card:hover .play-btn::before {
+            left: 145%;
         }
 
-        .p-card:hover .mini-device {
-            transform: scale(1.07) translateY(-2px);
-            border-color: rgba(255, 255, 255, 0.42);
-            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 255, 255, 0.06);
+        .play-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 22px rgba(79, 70, 229, 0.5);
         }
 
-        .stage-svg {
-            width: 30px;
-            height: 30px;
-            stroke: rgba(255, 255, 255, 0.68);
-            stroke-width: 1.6;
+        .play-btn:active {
+            transform: scale(0.98);
+        }
+
+        .play-icon-svg {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+            transition: transform 0.25s var(--ease-out);
+        }
+
+        .play-btn:hover .play-icon-svg {
+            transform: translateX(2px);
+        }
+
+        /* -------------------------------------------------------------
+           CUSTOM CONVERTER TOOL DETAILS SECTION (CLEAN OVERVIEW ONLY)
+        ------------------------------------------------------------- */
+        .tool-section {
+            max-width: 1160px;
+            margin: 12px auto 64px;
+            padding: 0 20px;
+        }
+
+        .tool-shell {
+            background: linear-gradient(180deg, rgba(16, 23, 42, 0.78) 0%, rgba(10, 15, 28, 0.86) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 28px;
+            padding: 48px 42px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.65);
+        }
+
+        .tool-shell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.6), rgba(34, 211, 238, 0.6), transparent);
+        }
+
+        .tool-head {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 40px;
+        }
+
+        .tool-pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-landscape);
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.25);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .tool-head h2 {
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .tool-head p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.65;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 24px 22px;
+            transition: transform 0.35s var(--ease-out), border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.045);
+            border-color: rgba(129, 140, 248, 0.38);
+        }
+
+        .f-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.18));
+            border: 1px solid rgba(129, 140, 248, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e0e7ff;
+            margin-bottom: 16px;
+            transition: transform 0.35s var(--ease-out);
+        }
+
+        .feature-card:hover .f-icon {
+            transform: scale(1.08) rotate(-3deg);
+        }
+
+        .f-icon svg {
+            width: 21px;
+            height: 21px;
+            stroke: currentColor;
+            stroke-width: 1.8;
             fill: none;
             stroke-linecap: round;
             stroke-linejoin: round;
-            transition: stroke 0.3s ease, transform 0.6s var(--ease-out-expo);
         }
 
-        .p-card:hover .stage-svg {
-            stroke: #ffffff;
+        .feature-card h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
         }
 
-        /* Custom Vector Micro-Animations on Card Hover */
-        .p-card:hover .anim-spin {
-            transform: rotate(90deg);
-        }
-        .p-card:hover .anim-tilt {
-            transform: rotate(-12deg) scale(1.08);
-        }
-        .p-card:hover .anim-shift {
-            transform: translateX(3px);
-        }
-        .anim-draw {
-            stroke-dasharray: 64;
-            stroke-dashoffset: 0;
-            transition: stroke-dashoffset 0.7s var(--ease-out-expo);
-        }
-        .p-card:hover .anim-draw {
-            stroke-dashoffset: 128;
-        }
-
-        .p-body {
-            padding: 18px 20px 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            flex: 1;
-        }
-
-        .p-cat {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
+        .feature-card p {
+            font-size: 0.85rem;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 5px;
-        }
-
-        .p-title {
-            font-size: 1.05rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: var(--text);
-            margin-bottom: 6px;
-        }
-
-        .p-desc {
-            font-size: 0.84rem;
-            color: var(--text-secondary);
-            line-height: 1.55;
-            margin-bottom: 18px;
-        }
-
-        .p-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-top: 13px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .p-tech {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            color: var(--text-muted);
-        }
-
-        .p-launch {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 6px 13px;
-            border-radius: 999px;
-            transition: all 0.25s var(--ease-out-expo);
-        }
-
-        .p-launch svg {
-            width: 11px;
-            height: 11px;
-            fill: currentColor;
-            transition: transform 0.25s var(--ease-out-expo);
-        }
-
-        .p-card:hover .p-launch {
-            background: var(--text);
-            color: var(--bg);
-            border-color: var(--text);
-        }
-
-        .p-card:hover .p-launch svg {
-            transform: translateX(1.5px);
-        }
-
-        .empty-state {
-            display: none;
-            padding: 56px 24px;
-            text-align: center;
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        /* -------------------------------------------------------------
-           ENGINEERING CASE STUDY: PLAYABLEKIT CONVERTER TOOL
-        ------------------------------------------------------------- */
-        .tool-bento {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .bento-item {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 22px;
-            transition: border-color 0.3s ease, transform 0.35s var(--ease-out-expo);
-        }
-
-        .bento-item:hover {
-            border-color: var(--border-strong);
-            transform: translateY(-2px);
-        }
-
-        .bento-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--border-strong);
-            background: rgba(255, 255, 255, 0.03);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-            color: var(--text);
-        }
-
-        .bento-icon svg {
-            width: 16px;
-            height: 16px;
-            stroke: currentColor;
-            stroke-width: 1.7;
-            fill: none;
-        }
-
-        .bento-item h3 {
-            font-size: 0.96rem;
-            font-weight: 600;
-            letter-spacing: -0.015em;
-            margin-bottom: 7px;
-            color: var(--text);
-        }
-
-        .bento-item p {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
             line-height: 1.58;
         }
 
-        /* Interactive Converter & End-Card Inspector */
-        .workbench {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            overflow: hidden;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-        }
-
-        .workbench-bar {
-            height: 48px;
-            padding: 0 22px;
-            border-bottom: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.015);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .wb-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'JetBrains Mono', monospace;
+        /* Smooth Infinite Ad Network Marquee */
+        .marquee-label {
+            text-align: center;
             font-size: 0.74rem;
-            color: var(--text-secondary);
-        }
-
-        .wb-status {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-        }
-
-        .workbench-grid {
-            display: grid;
-            grid-template-columns: 1.12fr 0.88fr;
-        }
-
-        .wb-controls {
-            padding: 28px;
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
-        }
-
-        .wb-group-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.69rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: var(--text-muted);
-            margin-bottom: 12px;
+            color: #64748b;
+            margin-bottom: 14px;
+        }
+
+        .marquee-mask {
+            overflow: hidden;
+            width: 100%;
+            mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+        }
+
+        .marquee-track {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .wb-icon-row {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 16px;
-            align-items: center;
-        }
-
-        .icon-swatches {
-            display: flex;
-            gap: 8px;
-        }
-
-        .swatch-btn {
-            width: 42px;
-            height: 42px;
-            border-radius: 11px;
-            border: 1px solid var(--border-strong);
-            background: var(--bg-elevated);
-            color: var(--text-secondary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.22s var(--ease-out-expo);
-        }
-
-        .swatch-btn svg {
-            width: 18px;
-            height: 18px;
-            stroke: currentColor;
-            stroke-width: 1.7;
-            fill: none;
-        }
-
-        .swatch-btn:hover {
-            color: var(--text);
-            transform: translateY(-1px);
-        }
-
-        .swatch-btn.active {
-            background: var(--text);
-            color: var(--bg);
-            border-color: var(--text);
-            box-shadow: 0 6px 18px rgba(255, 255, 255, 0.14);
-        }
-
-        .upload-swatch {
-            width: 42px;
-            height: 42px;
-            border-radius: 11px;
-            border: 1px dashed rgba(255, 255, 255, 0.24);
-            color: var(--text-secondary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .upload-swatch:hover {
-            border-color: var(--text);
-            color: var(--text);
-        }
-
-        .upload-swatch svg {
-            width: 16px;
-            height: 16px;
-            stroke: currentColor;
-            stroke-width: 1.7;
-            fill: none;
-        }
-
-        .wb-fields-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            width: max-content;
             gap: 12px;
+            animation: scrollMarquee 32s linear infinite;
         }
 
-        .wb-field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+        .marquee-mask:hover .marquee-track {
+            animation-play-state: paused;
         }
 
-        .wb-field label {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            font-weight: 500;
+        @keyframes scrollMarquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
 
-        .wb-field input {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 9px 12px;
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.82rem;
-            outline: none;
-            transition: border-color 0.2s ease;
-        }
-
-        .wb-field input:focus {
-            border-color: rgba(255, 255, 255, 0.34);
-        }
-
-        .network-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .net-pill {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.69rem;
-            padding: 5px 10px;
-            border-radius: 7px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text);
-            cursor: pointer;
-            transition: all 0.18s ease;
-        }
-
-        .net-pill.muted {
-            background: transparent;
-            border-color: var(--border);
-            color: var(--text-muted);
-        }
-
-        .net-pill.compiling {
-            border-color: #ffffff;
-            background: rgba(255, 255, 255, 0.18);
-        }
-
-        .wb-action-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding-top: 6px;
-        }
-
-        .wb-log {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--text-secondary);
-            flex: 1;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Live Preview Device Stage */
-        .wb-stage {
-            padding: 28px;
-            background:
-                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 65%),
-                #090a0e;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-        }
-
-        .wb-stage-top {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .wb-stage-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-
-        .wb-orient-switch {
-            display: inline-flex;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 3px;
-        }
-
-        .wb-orient-btn {
-            background: none;
-            border: none;
-            color: var(--text-secondary);
-            font-family: inherit;
-            font-size: 0.72rem;
-            font-weight: 500;
-            padding: 4px 11px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .wb-orient-btn.active {
-            background: var(--text);
-            color: var(--bg);
-        }
-
-        /* Morphing Hardware End-Card Preview */
-        .preview-hardware {
-            width: 244px;
-            height: 404px;
-            border-radius: 34px;
-            border: 6px solid #22232c;
-            background: radial-gradient(circle at 50% 25%, #1a1c26 0%, #0d0e14 75%);
-            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.75),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 24px 20px;
-            text-align: center;
-            transition: width 0.52s var(--ease-out-expo),
-                        height 0.52s var(--ease-out-expo),
-                        border-radius 0.52s var(--ease-out-expo);
-            overflow: hidden;
-        }
-
-        .preview-hardware.is-landscape {
-            width: 368px;
-            height: 226px;
-            border-radius: 24px;
-            flex-direction: row;
-            gap: 20px;
-            text-align: left;
-            padding: 20px 26px;
-        }
-
-        .hw-island {
-            position: absolute;
-            top: 9px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 58px;
-            height: 13px;
-            border-radius: 999px;
-            background: #050507;
-            transition: opacity 0.25s ease;
-        }
-
-        .preview-hardware.is-landscape .hw-island {
-            opacity: 0;
-        }
-
-        .hw-endcard-pill {
-            position: absolute;
-            top: 30px;
-            right: 16px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.6rem;
-            letter-spacing: 0.06em;
-            color: var(--text-secondary);
-            border: 1px solid var(--border-strong);
-            padding: 2px 7px;
-            border-radius: 999px;
-        }
-
-        .preview-hardware.is-landscape .hw-endcard-pill {
-            top: 12px;
-            right: 14px;
-        }
-
-        .hw-app-icon {
-            width: 76px;
-            height: 76px;
-            border-radius: 18px;
-            background: linear-gradient(145deg, #262836, #14151d);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-            flex-shrink: 0;
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
-            overflow: hidden;
-            transition: transform 0.35s var(--ease-out-expo);
-        }
-
-        .preview-hardware.is-landscape .hw-app-icon {
-            margin-bottom: 0;
-            width: 72px;
-            height: 72px;
-        }
-
-        .hw-app-icon svg {
-            width: 34px;
-            height: 34px;
-            stroke: #ffffff;
-            stroke-width: 1.6;
-            fill: none;
-        }
-
-        .hw-app-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hw-meta {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .preview-hardware.is-landscape .hw-meta {
-            align-items: flex-start;
-        }
-
-        .hw-title {
-            font-size: 1.06rem;
+        .net-badge {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            font-size: 0.8rem;
             font-weight: 600;
-            letter-spacing: -0.02em;
-            color: #ffffff;
-            margin-bottom: 5px;
-            word-break: break-word;
-        }
-
-        .hw-sub {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-bottom: 18px;
-        }
-
-        .preview-hardware.is-landscape .hw-sub {
-            margin-bottom: 12px;
-        }
-
-        .hw-cta {
-            background: #ffffff;
-            color: #060608;
-            border: none;
-            font-family: inherit;
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            padding: 9px 20px;
+            padding: 8px 18px;
             border-radius: 999px;
-            cursor: pointer;
-            transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s ease;
-        }
-
-        .hw-cta:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 22px rgba(255, 255, 255, 0.22);
-        }
-
-        .hw-cta:active {
-            transform: scale(0.97);
-        }
-
-        .wb-telemetry {
-            width: 100%;
-            border-top: 1px solid var(--border);
-            padding-top: 12px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .wb-telemetry span:last-child {
-            color: var(--text-secondary);
-            overflow: hidden;
-            text-overflow: ellipsis;
             white-space: nowrap;
-            max-width: 260px;
         }
 
         /* -------------------------------------------------------------
-           EXPERIENCE & CREDENTIALS (FOR HIRING MANAGERS)
+           CLEAN CONTACT SECTION & FOOTER
         ------------------------------------------------------------- */
-        .exp-list {
-            border-top: 1px solid var(--border);
+        .contact-section {
+            max-width: 1160px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
         }
 
-        .exp-row {
-            display: grid;
-            grid-template-columns: 220px 1fr auto;
+        .contact-card {
+            background: rgba(16, 22, 38, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 36px 40px;
+            backdrop-filter: blur(16px);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
             gap: 24px;
-            padding: 26px 0;
-            border-bottom: 1px solid var(--border);
-            align-items: baseline;
-            transition: background 0.25s ease;
         }
 
-        .exp-date {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-
-        .exp-role h3 {
-            font-size: 1.04rem;
-            font-weight: 600;
-            letter-spacing: -0.015em;
-            color: var(--text);
+        .contact-info h2 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #ffffff;
             margin-bottom: 6px;
         }
 
-        .exp-role p {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            max-width: 620px;
-            line-height: 1.62;
-        }
-
-        .exp-org {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-            text-align: right;
-            white-space: nowrap;
-        }
-
-        /* -------------------------------------------------------------
-           MINIMAL FOOTER / CONTACT
-        ------------------------------------------------------------- */
-        .contact-panel {
-            padding: 72px 0 88px;
-            border-top: 1px solid var(--border);
-        }
-
-        .contact-inner {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 32px;
-        }
-
-        .contact-inner h2 {
-            font-size: clamp(2rem, 3.8vw, 3rem);
-            font-weight: 600;
-            letter-spacing: -0.035em;
-            line-height: 1.1;
-            margin-bottom: 12px;
-        }
-
-        .contact-inner p {
-            color: var(--text-secondary);
-            font-size: 0.98rem;
-            max-width: 480px;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        footer.bottom-bar {
-            border-top: 1px solid var(--border);
-            padding: 24px 0 36px;
-            font-size: 0.78rem;
+        .contact-info p {
             color: var(--text-muted);
+            font-size: 0.94rem;
         }
 
-        .bottom-flex {
+        .contact-actions {
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
+            align-items: center;
             gap: 12px;
         }
 
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 12px 22px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.25s var(--ease-out);
+        }
+
+        .contact-pill.primary {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+        }
+
+        .contact-pill.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(79, 70, 229, 0.5);
+        }
+
+        .contact-pill.secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .contact-pill.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .contact-pill svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        footer.site-footer {
+            text-align: center;
+            padding: 0 20px 42px;
+            color: #64748b;
+            font-size: 0.82rem;
+        }
+
         /* -------------------------------------------------------------
-           ANIMATED PLAYABLE SIMULATOR MODAL
+           PLAYER WRAPPER & RESPONSIVE SIMULATOR
         ------------------------------------------------------------- */
         .player-wrapper {
             position: fixed;
             inset: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(5, 5, 8, 0.92);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
+            background: rgba(3, 7, 18, 0.96);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             z-index: 999999;
             display: flex;
             flex-direction: column;
@@ -1514,7 +815,7 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.36s var(--ease-out-expo), visibility 0.36s ease;
+            transition: opacity 0.32s var(--ease-out), visibility 0.32s ease;
         }
 
         .player-wrapper.open {
@@ -1529,8 +830,9 @@
             left: 0;
             right: 0;
             height: 60px;
-            border-bottom: 1px solid var(--border);
-            background: rgba(10, 10, 14, 0.8);
+            background: rgba(15, 23, 42, 0.88);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1541,58 +843,65 @@
         .topbar-info {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .topbar-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text);
-            letter-spacing: -0.01em;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #ffffff;
         }
 
         .topbar-mode-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
+            font-size: 0.72rem;
+            font-weight: 600;
             padding: 3px 10px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-secondary);
-            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
-        .topbar-actions {
+        .topbar-btns {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
-        .modal-btn {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text);
-            border: 1px solid var(--border-strong);
-            padding: 7px 15px;
-            border-radius: 999px;
+        .restart-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 24px;
             font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 500;
+            font-weight: 700;
+            font-size: 0.84rem;
             cursor: pointer;
-            transition: background 0.2s ease, transform 0.2s ease;
+            transition: all 0.2s ease;
         }
 
-        .modal-btn:hover {
-            background: rgba(255, 255, 255, 0.13);
+        .restart-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
         }
 
-        .modal-btn.close {
-            background: var(--text);
-            color: var(--bg);
-            border-color: var(--text);
-            font-weight: 600;
+        .close-btn {
+            background: rgba(239, 68, 68, 0.88);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 18px;
+            border-radius: 24px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        .modal-btn.close:hover {
-            opacity: 0.9;
+        .close-btn:hover {
+            background: #dc2626;
+            transform: scale(1.04);
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
         }
 
         .player-stage {
@@ -1611,8 +920,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transform: scale(0.94) translate3d(0, 16px, 0);
-            transition: transform 0.48s var(--ease-out-expo);
+            transform: scale(0.94) translate3d(0, 14px, 0);
+            transition: transform 0.44s var(--ease-out);
         }
 
         .player-wrapper.open .screen-container {
@@ -1620,54 +929,54 @@
         }
 
         .desktop-portrait {
-            width: 382px;
-            height: 744px;
-            max-height: calc(100vh - 96px);
-            border-radius: 42px;
-            border: 9px solid #1f2029;
-            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9),
-                        0 0 0 1px rgba(255, 255, 255, 0.08);
+            width: 380px;
+            height: 740px;
+            max-height: calc(100vh - 100px);
+            border-radius: 40px;
+            border: 10px solid #1e293b;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9),
+                        0 0 40px rgba(99, 102, 241, 0.25);
         }
 
         .desktop-landscape {
             width: min(1040px, 92vw);
             aspect-ratio: 16 / 9;
-            max-height: calc(100vh - 96px);
-            border-radius: 22px;
-            border: 8px solid #1f2029;
-            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9),
-                        0 0 0 1px rgba(255, 255, 255, 0.08);
+            max-height: calc(100vh - 100px);
+            border-radius: 20px;
+            border: 8px solid #1e293b;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9),
+                        0 0 40px rgba(6, 182, 212, 0.25);
         }
 
-        .sim-loader {
+        .ad-loader {
             position: absolute;
             inset: 0;
-            background: #060608;
+            background: #060913;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            gap: 12px;
             z-index: 10;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            color: var(--text-secondary);
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            font-weight: 600;
         }
 
-        .sim-loader.hidden {
+        .ad-loader.hidden {
             display: none;
         }
 
-        .spinner {
-            width: 28px;
-            height: 28px;
-            border: 2px solid rgba(255, 255, 255, 0.14);
-            border-top-color: #ffffff;
+        .ad-spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid rgba(99, 102, 241, 0.2);
+            border-top-color: #818cf8;
             border-radius: 50%;
-            animation: spin 0.75s linear infinite;
+            animation: spinRing 0.75s linear infinite;
         }
 
-        @keyframes spin {
+        @keyframes spinRing {
             to { transform: rotate(360deg); }
         }
 
@@ -1682,7 +991,7 @@
         }
 
         .mobile-mode .topbar-info,
-        .mobile-mode .modal-btn.restart {
+        .mobile-mode .restart-btn {
             display: none;
         }
 
@@ -1699,20 +1008,19 @@
             box-shadow: none !important;
         }
 
-        iframe#player {
+        iframe {
             width: 100%;
             height: 100%;
             border: none;
             background: #000;
         }
 
-        /* Mobile-Only Orientation Prompt */
         .orientation-overlay {
             position: absolute;
             inset: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(6, 6, 8, 0.98);
+            background: rgba(7, 10, 18, 0.98);
             backdrop-filter: blur(16px);
             z-index: 500;
             display: none;
@@ -1728,1299 +1036,726 @@
         }
 
         .phone-icon {
-            width: 48px;
-            height: 88px;
-            border: 2.5px solid #ffffff;
-            border-radius: 12px;
-            margin-bottom: 22px;
+            width: 52px;
+            height: 94px;
+            border: 3.5px solid #fff;
+            border-radius: 14px;
+            margin-bottom: 24px;
             position: relative;
-            animation: rotateDevice 2s infinite var(--ease-out-expo);
+            animation: rotateDevice 2s infinite ease-in-out;
+        }
+
+        .phone-icon::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #fff;
         }
 
         @keyframes rotateDevice {
             0% { transform: rotate(0deg); }
-            55%, 100% { transform: rotate(-90deg); }
+            50%, 100% { transform: rotate(-90deg); }
         }
 
         .orientation-overlay h2 {
-            font-size: 1.35rem;
-            font-weight: 600;
-            margin-bottom: 8px;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #ffffff;
         }
 
         .orientation-overlay p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            max-width: 300px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 320px;
+            line-height: 1.5;
         }
 
         body, button, iframe {
             -webkit-touch-callout: none;
         }
 
-        /* -------------------------------------------------------------
-           RESPONSIVE DESIGN
-        ------------------------------------------------------------- */
-        @media (max-width: 1024px) {
-            .cards-grid {
+        @media (max-width: 980px) {
+            .features-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-            .tool-bento {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .workbench-grid {
-                grid-template-columns: 1fr;
-            }
-            .wb-controls {
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-            }
-            .spec-strip {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .spec-cell:nth-child(2) {
-                border-right: none;
-            }
-            .spec-cell:nth-child(3) {
-                padding-left: 0;
-                border-top: 1px solid var(--border);
-            }
-            .spec-cell:nth-child(4) {
-                border-top: 1px solid var(--border);
+            .tool-shell {
+                padding: 36px 26px;
             }
         }
 
-        @media (max-width: 720px) {
-            .nav-links, .nav-role, .nav-sep {
+        @media (max-width: 640px) {
+            .nav-links {
                 display: none;
             }
-            .hero {
-                padding: 56px 0 48px;
-            }
-            .cards-grid,
-            .tool-bento,
-            .wb-fields-2 {
+            .features-grid {
                 grid-template-columns: 1fr;
             }
-            .wb-icon-row {
-                grid-template-columns: 1fr;
+            .contact-card {
+                padding: 28px 24px;
             }
-            .exp-row {
-                grid-template-columns: 1fr;
-                gap: 6px;
-            }
-            .exp-org {
-                text-align: left;
-            }
-            .search-wrap {
-                width: 100%;
-            }
-            .preview-hardware.is-landscape {
-                width: 100%;
-                max-width: 310px;
+            .filter-btn {
+                padding: 8px 14px;
+                font-size: 0.79rem;
             }
         }
     </style>
 </head>
 <body oncontextmenu="return false;">
 
-<!-- Subtle Atmospheric Lighting & Film Grain -->
-<div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-orb one"></div>
-    <div class="ambient-orb two"></div>
-</div>
-<div class="noise-overlay" aria-hidden="true"></div>
-
-<!-- Floating Pill Navigation -->
-<div class="nav-wrap">
-    <header class="nav-bar">
-        <a href="#" class="nav-brand">
-            <span class="monogram">TN</span>
-            <span class="nav-name">Tariq Niaz</span>
-            <span class="nav-sep">/</span>
-            <span class="nav-role">Playable Ads &amp; Unity Engineer</span>
-        </a>
-
-        <nav class="nav-links">
-            <a href="#work">Selected Work</a>
-            <a href="#playablekit">Converter Engine</a>
-            <a href="#experience">Experience</a>
-            <a href="https://github.com/Tariq-Niaz" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </nav>
-
-        <a href="mailto:tariqniaz376@gmail.com" class="nav-cta">Contact</a>
-    </header>
+<!-- Ambient Aurora Background -->
+<div class="bg-canvas" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
 </div>
 
-<main>
+<div class="page-content">
+
+    <!-- Top Navigation -->
+    <div class="top-nav-wrap intro-anim d-1">
+        <header class="top-nav">
+            <a href="#" class="brand">
+                <span class="brand-mark">TN</span>
+                <span>Tariq Niaz</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#playables">Playables</a>
+                <a href="#converter">Converter Tool</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <a href="#contact" class="nav-contact-btn">Get in Touch</a>
+        </header>
+    </div>
+
     <!-- Hero -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-meta-row hero-anim delay-1">
-                <span class="pulse-dot"></span>
-                <span class="hero-meta-text">Software Engineer · Unity Playworks (Luna) &amp; WebGL</span>
-            </div>
+    <section class="hero" id="playables">
+        <h1 class="intro-anim d-2">Playable Ads Showcase</h1>
+        <p class="intro-anim d-3">Interactive 2D &amp; 3D mobile playable creatives built with Unity &amp; Luna, engineered for instant loading and smooth gameplay.</p>
 
-            <h1 class="hero-anim delay-2">
-                Engineering tactile <span class="serif-italic">playable ads</span> and cross-network creative tooling.
-            </h1>
-
-            <p class="hero-desc hero-anim delay-3">
-                I’m <strong>Tariq Niaz</strong>, a Playable Ads &amp; Unity Developer building 60fps interactive 2D/3D creatives under strict <strong>2MB–5MB</strong> budgets—alongside custom desktop compiler tooling that converts Luna builds across <strong>14+ ad networks</strong>, previews gameplay live, retargets store links, and patches end-card branding in seconds.
-            </p>
-
-            <div class="hero-buttons hero-anim delay-4">
-                <a href="#work" class="btn-solid">
-                    <span>Explore 24 Playables</span>
-                    <svg class="btn-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
-                </a>
-                <a href="#playablekit" class="btn-ghost">
-                    <span>Inspect Converter Tool</span>
-                    <svg class="btn-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"/></svg>
-                </a>
-            </div>
-
-            <div class="spec-strip hero-anim delay-4">
-                <div class="spec-cell">
-                    <span class="spec-kicker">Interactive Portfolio</span>
-                    <span class="spec-value">24 Shipped Playable Builds</span>
-                </div>
-                <div class="spec-cell">
-                    <span class="spec-kicker">Core Engine Stack</span>
-                    <span class="spec-value">Unity C#, Luna Playworks, WebGL</span>
-                </div>
-                <div class="spec-cell">
-                    <span class="spec-kicker">Custom AdTech Tooling</span>
-                    <span class="spec-value">14-Network Compiler &amp; End-Card Editor</span>
-                </div>
-                <div class="spec-cell">
-                    <span class="spec-kicker">SDK Compliance</span>
-                    <span class="spec-value">MRAID 3.0, DAPI, ExitApi, Playturbo</span>
-                </div>
-            </div>
+        <div class="filter-bar intro-anim d-4" id="filterBar">
+            <div class="filter-pill-slider" id="filterSlider"></div>
+            <button type="button" class="filter-btn active" data-filter="all">All (24)</button>
+            <button type="button" class="filter-btn" data-filter="portrait">Portrait (12)</button>
+            <button type="button" class="filter-btn" data-filter="landscape">Landscape (12)</button>
         </div>
     </section>
 
-    <!-- Selected Playable Work (24 Creatives) -->
-    <section class="section" id="work">
-        <div class="container">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-index">01 / Selected Creatives</span>
-                    <h2 class="section-title">Interactive Playable Archive</h2>
-                    <p class="section-subtitle">Click any creative to launch the live WebGL build inside an adaptive hardware simulator.</p>
+    <!-- 24 Playable Ads Grid -->
+    <div class="container" id="cardsContainer">
+
+        <!-- 1. Mini Car -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">1</span>Mini Car</h3>
+                    <span class="badge landscape">Landscape</span>
                 </div>
+                <p>Exciting arcade raceway steering &amp; endless mini car traffic driving.</p>
             </div>
-
-            <!-- Sliding Pill Orientation Tabs + Search -->
-            <div class="controls-bar reveal">
-                <div class="sliding-tabs" id="orientTabs">
-                    <div class="tab-glider" id="tabGlider"></div>
-                    <button type="button" class="tab-btn active" data-orient="all">All · 24</button>
-                    <button type="button" class="tab-btn" data-orient="portrait">Portrait · 12</button>
-                    <button type="button" class="tab-btn" data-orient="landscape">Landscape · 12</button>
-                </div>
-
-                <div class="search-wrap">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-                    <input type="text" id="searchInput" placeholder="Filter by title or mechanic...">
-                </div>
-            </div>
-
-            <div class="sub-filter-row reveal">
-                <div class="genre-chips" id="genreChips">
-                    <button type="button" class="genre-chip active" data-genre="all">All Categories</button>
-                    <button type="button" class="genre-chip" data-genre="puzzle">Puzzle &amp; Logic</button>
-                    <button type="button" class="genre-chip" data-genre="racing">Racing &amp; Moto</button>
-                    <button type="button" class="genre-chip" data-genre="simulation">Vehicle Simulation</button>
-                    <button type="button" class="genre-chip" data-genre="action">Sports &amp; Action</button>
-                    <button type="button" class="genre-chip" data-genre="casual">Board &amp; Casual</button>
-                </div>
-                <span class="count-readout" id="countReadout">24 / 24 builds</span>
-            </div>
-
-            <!-- 24 Playables Grid (Exact Order Preserved) -->
-            <div class="cards-grid" id="cardsGrid">
-
-                <!-- 01. Mini Car -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="racing" onclick="openAd('playables/vault/MiniCar.dat', 'landscape', 'Mini Car')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">01</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-shift" viewBox="0 0 24 24"><path d="M3 14h18l-2-5H7l-4 5z"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Arcade Racing</div>
-                                <h3 class="p-title">Mini Car</h3>
-                                <p class="p-desc">Responsive lane steering and endless arcade traffic dodging.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 02. Bike Stunt -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="racing" onclick="openAd('playables/vault/BikeStunt.dat', 'landscape', 'Bike Stunt 3D')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">02</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-tilt" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-7h5l3 7M10 10L8 7h3"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">3D Physics Stunt</div>
-                                <h3 class="p-title">Bike Stunt</h3>
-                                <p class="p-desc">3D motorcycle stunt tracks, aerial ramps, and physics balance control.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 03. Football Multiplayer -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="action" onclick="openAd('playables/vault/FootballMultiplayer.dat', 'portrait', 'Football Multiplayer')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">03</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="12,8 15.5,10.5 14,14.5 10,14.5 8.5,10.5"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Sports Physics</div>
-                                <h3 class="p-title">Football Multiplayer</h3>
-                                <p class="p-desc">Competitive penalty shootout with curve-flick trajectories and keeper AI.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 04. MeoDoku -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="puzzle" onclick="openAd('playables/vault/MeoDoku.dat', 'portrait', 'MeoDoku: Cat Block Puzzle')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">04</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-tilt" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Block Sudoku</div>
-                                <h3 class="p-title">MeoDoku</h3>
-                                <p class="p-desc">Tactile drag-and-drop block sudoku grid puzzle with line-clear feedback.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 05. Rotate Ring -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="puzzle" onclick="openAd('playables/vault/RotateRing.dat', 'portrait', 'Rotate Ring')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">05</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-spin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M17 12a5 5 0 1 1-1.8-3.8"/><circle cx="12" cy="12" r="1.5"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Spatial Logic</div>
-                                <h3 class="p-title">Rotate Ring</h3>
-                                <p class="p-desc">Concentric interlocking circle rotation and ring-untangling mechanics.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 06. Ludo -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="casual" onclick="openAd('playables/vault/Ludo.dat', 'portrait', 'Ludo')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">06</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-spin" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Board Strategy</div>
-                                <h3 class="p-title">Ludo</h3>
-                                <p class="p-desc">Interactive dice roll, token movement, and classic multiplayer board flow.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 07. One Line -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="puzzle" onclick="openAd('playables/vault/OneLine.dat', 'portrait', 'One Line: Draw & Solve')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">07</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg" viewBox="0 0 24 24"><path class="anim-draw" d="M5 18L12 5l7 13L5 10h14L5 18z"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Graph Topology</div>
-                                <h3 class="p-title">One Line</h3>
-                                <p class="p-desc">Continuous single-stroke path drawing and node connection puzzle.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 08. Makeup Game -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="casual" onclick="openAd('playables/vault/MakeupGame.dat', 'portrait', 'Makeup Game: Fashion Makeover')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">08</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-tilt" viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L19.5 10l-5.3 2.2L12 17.5l-2.2-5.3L4.5 10l5.3-1.7L12 3z"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Interactive Styling</div>
-                                <h3 class="p-title">Makeup Game</h3>
-                                <p class="p-desc">Step-by-step salon makeover, brush gestures, and visual choice system.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 09. Hunting -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="action" onclick="openAd('playables/vault/Hunting.dat', 'landscape', 'Hunting')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">09</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Projectile Physics</div>
-                                <h3 class="p-title">Hunting</h3>
-                                <p class="p-desc">Slingshot tension mechanics and ballistic target aiming gameplay.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 10. Police Car Simulator -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="simulation" onclick="openAd('playables/vault/PoliceCarSimulator.dat', 'landscape', 'Police Car Simulator')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">10</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-shift" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Pursuit Simulation</div>
-                                <h3 class="p-title">Police Car Simulator</h3>
-                                <p class="p-desc">Cruiser steering controls, siren mission checkpoints, and city handling.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 11. Parking Simulator -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="simulation" onclick="openAd('playables/vault/ParkingSimulator.dat', 'landscape', 'Parking Simulator')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">11</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5V3M9.8 13.2L4.2 16.5M14.2 13.2l5.6 3.3"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Precision Driving</div>
-                                <h3 class="p-title">Parking Simulator</h3>
-                                <p class="p-desc">Wheel-angle steering, reverse gear control, and tight bay alignment.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 12. MRBRG -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="racing" onclick="openAd('playables/vault/MRBRG.dat', 'portrait', 'MRBRG: Bike Racing')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">12</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-shift" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Highway Moto</div>
-                                <h3 class="p-title">MRBRG</h3>
-                                <p class="p-desc">High-speed portrait bike racing and close-overtake traffic weaving.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 13. Moto Racer Forest -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="racing" onclick="openAd('playables/vault/MotoRacerForest.dat', 'portrait', 'Moto Racer Forest')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">13</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-tilt" viewBox="0 0 24 24"><polygon points="12,3 5,13 9,13 6,20 18,20 15,13 19,13"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Offroad Trail</div>
-                                <h3 class="p-title">Moto Racer Forest</h3>
-                                <p class="p-desc">Woodland trail motorcycle racing with obstacle avoidance physics.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 14. Moto Racer Desert -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="racing" onclick="openAd('playables/vault/MotoRacerDesert.dat', 'portrait', 'Moto Racer Desert')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">14</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-shift" viewBox="0 0 24 24"><path d="M3 18l6-8 5 6 3-4 4 6H3z"/><circle cx="17" cy="7" r="2"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Dune Racing</div>
-                                <h3 class="p-title">Moto Racer Desert</h3>
-                                <p class="p-desc">Arid sand-dune bike acceleration and terrain jump stabilization.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 15. Truck Simulator -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="simulation" onclick="openAd('playables/vault/TruckSimulator.dat', 'landscape', 'Truck Simulator')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">15</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-shift" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7V9z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="18.5" cy="17.5" r="2"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Heavy Freight</div>
-                                <h3 class="p-title">Truck Simulator</h3>
-                                <p class="p-desc">Articulated oil-tanker hauling and highway cargo delivery simulation.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 16. 3D Truck Simulator -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="simulation" onclick="openAd('playables/vault/3DTruckSimulator.dat', 'landscape', '3D Truck Simulator')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">16</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-tilt" viewBox="0 0 24 24"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Terrain Rig Sim</div>
-                                <h3 class="p-title">3D Truck Simulator</h3>
-                                <p class="p-desc">Euro heavy trailer suspension physics across steep offroad grades.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 17. Modern Bus Simulator -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="simulation" onclick="openAd('playables/vault/ModernBusSimulator1.dat', 'landscape', 'Modern Bus Simulator')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">17</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-shift" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M3 11h18M8 5v6M15 5v6"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Transit Sim I</div>
-                                <h3 class="p-title">Modern Bus Simulator</h3>
-                                <p class="p-desc">Passenger terminal boarding, cockpit steering, and highway route guidance.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 18. Modern Bus Simulator 2 -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="simulation" onclick="openAd('playables/vault/ModernBusSimulator2.dat', 'landscape', 'Modern Bus Simulator 2')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">18</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-shift" viewBox="0 0 24 24"><path d="M4 19L8 5M20 19L16 5M12 6v3M12 12v3M12 18v2"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Transit Sim II</div>
-                                <h3 class="p-title">Modern Bus Simulator 2</h3>
-                                <p class="p-desc">Precision coach lane merging and station bay docking challenge.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 19. Modern Bus Simulator 3 -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="simulation" onclick="openAd('playables/vault/ModernBusSimulator3.dat', 'landscape', 'Modern Bus Simulator 3')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">19</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="10,10 16,8 14,14 8,16"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Transit Sim III</div>
-                                <h3 class="p-title">Modern Bus Simulator 3</h3>
-                                <p class="p-desc">Urban luxury transit coach physics and multi-stop city navigation.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 20. Dress Up -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="casual" onclick="openAd('playables/vault/DressUp.dat', 'portrait', 'Dress Up: Fashion Styler')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">20</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-tilt" viewBox="0 0 24 24"><polygon points="12,3 20,9 15,21 9,21 4,9"/><path d="M4 9h16"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Fashion Choice</div>
-                                <h3 class="p-title">Dress Up</h3>
-                                <p class="p-desc">Runway wardrobe customization, outfit pairing, and live scoring.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 21. Moto Bike -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="racing" onclick="openAd('playables/vault/MotoBike.dat', 'landscape', 'Moto Bike')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">21</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-tilt" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.5"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">First-Person Moto</div>
-                                <h3 class="p-title">Moto Bike</h3>
-                                <p class="p-desc">High-velocity highway superbike throttle and traffic lane splitting.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 22. Sniper 3D -->
-                <article class="p-card reveal" data-orient="landscape" data-genre="action" onclick="openAd('playables/vault/Sniper3D.dat', 'landscape', 'Sniper 3D')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">22</span>
-                            <span class="p-orient">Landscape</span>
-                            <div class="mini-device landscape">
-                                <svg class="stage-svg anim-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="1.5"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Tactical Scope</div>
-                                <h3 class="p-title">Sniper 3D</h3>
-                                <p class="p-desc">Precision long-range optical zoom aiming and slow-motion ballistics.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 23. Arrow -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="puzzle" onclick="openAd('playables/vault/Arrow1.dat', 'portrait', 'Arrow')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">23</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-shift" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Directional Maze</div>
-                                <h3 class="p-title">Arrow</h3>
-                                <p class="p-desc">Sequential directional tile clearing and collision-free path routing.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 24. Arrow II -->
-                <article class="p-card reveal" data-orient="portrait" data-genre="puzzle" onclick="openAd('playables/vault/Arrow2.dat', 'portrait', 'Arrow (Variation)')">
-                    <div class="p-card-inner">
-                        <div class="p-stage">
-                            <span class="p-num">24</span>
-                            <span class="p-orient">Portrait</span>
-                            <div class="mini-device portrait">
-                                <svg class="stage-svg anim-shift" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-body">
-                            <div>
-                                <div class="p-cat">Spatial Escape</div>
-                                <h3 class="p-title">Arrow II</h3>
-                                <p class="p-desc">Multi-axis arrow unlocking puzzle variation with progressive difficulty.</p>
-                            </div>
-                            <div class="p-footer">
-                                <span class="p-tech">Unity · Luna</span>
-                                <span class="p-launch">Play <svg viewBox="0 0 12 12"><polygon points="3,2 10,6 3,10"/></svg></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-
-            <div class="empty-state" id="emptyState">
-                No creatives match your current filter.
-            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/MiniCar.dat', 'landscape', 'Mini Car')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
         </div>
-    </section>
 
-    <!-- 02 / Engineering Case Study: Custom Luna Playable Converter -->
-    <section class="section" id="playablekit">
-        <div class="container">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-index">02 / Internal Tooling Engineering</span>
-                    <h2 class="section-title">PlayableKit — Luna Multi-Network Compiler</h2>
-                    <p class="section-subtitle">To eliminate repetitive manual Unity Playworks exports, I engineered a standalone Electron &amp; Node.js desktop tool that compiles one Luna build for 14+ ad platforms, previews playables live, swaps store links, and patches end-card icons and titles directly in compiled HTML bundles.</p>
+        <!-- 2. Bike Stunt -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">2</span>Bike Stunt</h3>
+                    <span class="badge landscape">Landscape</span>
                 </div>
+                <p>Extreme 3D motorcycle stunt tracks, ramp jumps &amp; physics balance challenge.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/BikeStunt.dat', 'landscape', 'Bike Stunt 3D')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 3. Football Multiplayer -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">3</span>Football Multiplayer</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Competitive multiplayer penalty shootout, curve flick kicks &amp; goalkeeper duel.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/FootballMultiplayer.dat', 'portrait', 'Football Multiplayer')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 4. MeoDoku -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">4</span>MeoDoku</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Adorable cat-themed block sudoku puzzle &amp; brain-teasing grid placement.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/MeoDoku.dat', 'portrait', 'MeoDoku: Cat Block Puzzle')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 5. Rotate Ring -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">5</span>Rotate Ring</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Satisfying concentric circle rotation &amp; ring unlocking brain puzzle.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/RotateRing.dat', 'portrait', 'Rotate Ring')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 6. Ludo -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">6</span>Ludo</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Interactive dice roll &amp; classic board game playable ad creative.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/Ludo.dat', 'portrait', 'Ludo')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 7. One Line -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">7</span>One Line</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Single-stroke line drawing &amp; dot connection brain teaser puzzle.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/OneLine.dat', 'portrait', 'One Line: Draw & Solve')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 8. Makeup Game -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">8</span>Makeup Game</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Interactive beauty salon makeover &amp; stylish fashion dress up playable ad.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/MakeupGame.dat', 'portrait', 'Makeup Game: Fashion Makeover')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 9. Hunting -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">9</span>Hunting</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>Slingshot physics &amp; catapult animal target hunting playable ad.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/Hunting.dat', 'landscape', 'Hunting')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 10. Police Car Simulator -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">10</span>Police Car Simulator</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>Dynamic police cruiser driving, steering, and siren mission playable.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/PoliceCarSimulator.dat', 'landscape', 'Police Car Simulator')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 11. Parking Simulator -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">11</span>Parking Simulator</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>Precision sports car steering &amp; realistic parking simulation.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/ParkingSimulator.dat', 'landscape', 'Parking Simulator')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 12. MRBRG -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">12</span>MRBRG</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Dynamic highway moto racer bike racing and traffic dodging simulation.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/MRBRG.dat', 'portrait', 'MRBRG: Bike Racing')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 13. Moto Racer Forest -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">13</span>Moto Racer Forest</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>High-speed offroad forest motorcycle racing &amp; obstacle navigation.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/MotoRacerForest.dat', 'portrait', 'Moto Racer Forest')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 14. Moto Racer Desert -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">14</span>Moto Racer Desert</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Thrilling desert sand dune motorcycle racing and stunt challenge.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/MotoRacerDesert.dat', 'portrait', 'Moto Racer Desert')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 15. Truck Simulator -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">15</span>Truck Simulator</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>Highway heavy cargo transport &amp; oil tanker driving simulation.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/TruckSimulator.dat', 'landscape', 'Truck Simulator')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 16. 3D Truck Simulator -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">16</span>3D Truck Simulator</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>Euro offroad heavy trailer simulation &amp; 3D realistic terrain driving.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/3DTruckSimulator.dat', 'landscape', '3D Truck Simulator')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 17. Modern Bus Simulator -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">17</span>Modern Bus Simulator</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>City coach bus driving, passenger terminal pickup &amp; highway route navigation.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/ModernBusSimulator1.dat', 'landscape', 'Modern Bus Simulator')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 18. Modern Bus Simulator 2 -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">18</span>Modern Bus Simulator 2</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>Precision coach bus steering, traffic lane maneuvering &amp; station docking.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/ModernBusSimulator2.dat', 'landscape', 'Modern Bus Simulator 2')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 19. Modern Bus Simulator 3 -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">19</span>Modern Bus Simulator 3</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>3D luxury bus driving master &amp; realistic urban transit simulator challenge.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/ModernBusSimulator3.dat', 'landscape', 'Modern Bus Simulator 3')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 20. Dress Up -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">20</span>Dress Up</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Glamorous runway styling, wardrobe dress-up &amp; accessory matching.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/DressUp.dat', 'portrait', 'Dress Up: Fashion Styler')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 21. Moto Bike -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">21</span>Moto Bike</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>High-speed highway traffic racer motorcycle playable ad.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/MotoBike.dat', 'landscape', 'Moto Bike')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 22. Sniper 3D -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">22</span>Sniper 3D</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>Tactical long-range sniper scope aiming &amp; slow-motion target elimination.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/Sniper3D.dat', 'landscape', 'Sniper 3D')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 23. Arrow -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">23</span>Arrow</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Mind-bending directional arrow escape &amp; maze routing puzzle.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/Arrow1.dat', 'portrait', 'Arrow')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 24. Arrow -->
+        <div class="card" data-orient="portrait">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">24</span>Arrow</h3>
+                    <span class="badge portrait">Portrait</span>
+                </div>
+                <p>Logical path unlocking &amp; sequential arrow escape puzzle.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/Arrow2.dat', 'portrait', 'Arrow (Variation)')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Custom Luna Converter Tool Details (Overview Only) -->
+    <section class="tool-section reveal-section" id="converter">
+        <div class="tool-shell">
+            <div class="tool-head">
+                <span class="tool-pill">Custom Internal Tooling</span>
+                <h2>Multi-Platform Luna Playable Converter</h2>
+                <p>Alongside playable development, I built a custom standalone converter tool that takes a single Unity Luna export and prepares ready-to-upload packages for all major ad networks without rebuilding in Unity.</p>
             </div>
 
-            <div class="tool-bento reveal">
-                <div class="bento-item">
-                    <div class="bento-icon">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="f-icon">
                         <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                     </div>
-                    <h3>14+ Platform Adapters</h3>
-                    <p>Compiles a single Luna export into compliant bundles for AppLovin, Google Ads, Meta, Mintegral, Unity Ads, TikTok, ironSource, Liftoff, Moloco, Pangle, and Snap.</p>
+                    <h3>All-Platform Conversion</h3>
+                    <p>Converts one Luna playable build into compliant packages for 14+ ad networks with automatic MRAID, DAPI, and SDK hook injection.</p>
                 </div>
 
-                <div class="bento-item">
-                    <div class="bento-icon">
-                        <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <div class="feature-card">
+                    <div class="f-icon">
+                        <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                     </div>
                     <h3>Live Playable Preview</h3>
-                    <p>Integrated device sandbox with instant Portrait/Landscape rotation, frame reload, size budget checks, and real-time MRAID &amp; CTA click telemetry.</p>
+                    <p>Built-in interactive simulator to preview playable gameplay in Portrait and Landscape modes, verify CTA clicks, and validate file size limits.</p>
                 </div>
 
-                <div class="bento-item">
-                    <div class="bento-icon">
+                <div class="feature-card">
+                    <div class="f-icon">
                         <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                     </div>
-                    <h3>Store CTA Link Swapper</h3>
-                    <p>Parses compiled HTML/ZIP builds to detect and retarget hardcoded iOS App Store and Google Play URLs across all SDK hooks without Unity source re-export.</p>
+                    <h3>Store Link Swapper</h3>
+                    <p>Instantly updates iOS App Store and Android Google Play store links inside compiled playable files without opening the Unity project.</p>
                 </div>
 
-                <div class="bento-item">
-                    <div class="bento-icon">
+                <div class="feature-card">
+                    <div class="f-icon">
                         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                     </div>
-                    <h3>End-Card Icon &amp; Title Editor</h3>
-                    <p>Replaces Base64-inlined App Icons and patches the Game Title and CTA label on the playable End Card directly inside existing compiled builds.</p>
+                    <h3>End-Card Icon &amp; Title</h3>
+                    <p>Replaces the app icon and edits the game title directly on the playable end card for fast creative variations and store rebranding.</p>
                 </div>
             </div>
 
-            <!-- Interactive Architecture Workbench -->
-            <div class="workbench reveal">
-                <div class="workbench-bar">
-                    <div class="wb-title">
-                        <span>PlayableKit Engine</span>
-                        <span>—</span>
-                        <span>Interactive End-Card &amp; Link Patcher Simulation</span>
-                    </div>
-                    <span class="wb-status">Loaded: RotateRing_Luna.html (3.03 MB)</span>
-                </div>
-
-                <div class="workbench-grid">
-                    <div class="wb-controls">
-                        <!-- End-Card Branding -->
-                        <div>
-                            <div class="wb-group-label">
-                                <span>End-Card Icon &amp; Title Override</span>
-                                <span>Binary / DOM Patch</span>
-                            </div>
-
-                            <div class="wb-icon-row">
-                                <div class="icon-swatches" id="iconSwatches">
-                                    <button type="button" class="swatch-btn active" data-icon="ring" title="Ring Icon">
-                                        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M17 12a5 5 0 1 1-1.8-3.8"/><circle cx="12" cy="12" r="1.5"/></svg>
-                                    </button>
-                                    <button type="button" class="swatch-btn" data-icon="grid" title="Puzzle Icon">
-                                        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
-                                    </button>
-                                    <button type="button" class="swatch-btn" data-icon="bolt" title="Action Icon">
-                                        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                                    </button>
-                                    <label class="upload-swatch" title="Test Custom Icon Image">
-                                        <input type="file" id="wbIconUpload" accept="image/*" style="display:none;">
-                                        <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16"/></svg>
-                                    </label>
-                                </div>
-
-                                <div class="wb-field">
-                                    <label>End-Card Game Title</label>
-                                    <input type="text" id="wbTitleInput" value="Rotate Ring" maxlength="32">
-                                </div>
-                            </div>
-
-                            <div class="wb-fields-2" style="margin-top: 12px;">
-                                <div class="wb-field">
-                                    <label>End-Card Subtitle</label>
-                                    <input type="text" id="wbSubInput" value="Untangle every circle to clear" maxlength="42">
-                                </div>
-                                <div class="wb-field">
-                                    <label>CTA Button Label</label>
-                                    <input type="text" id="wbCtaInput" value="Download Free" maxlength="18">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Store Links -->
-                        <div>
-                            <div class="wb-group-label">
-                                <span>Store URL Retargeting</span>
-                                <span>MRAID · ExitApi · DAPI</span>
-                            </div>
-                            <div class="wb-fields-2">
-                                <div class="wb-field">
-                                    <label>Google Play URL (Android)</label>
-                                    <input type="url" id="wbAndroidInput" value="https://play.google.com/store/apps/details?id=com.puzzle.ring">
-                                </div>
-                                <div class="wb-field">
-                                    <label>App Store URL (iOS)</label>
-                                    <input type="url" id="wbIosInput" value="https://apps.apple.com/app/id6827859126">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Network Targets -->
-                        <div>
-                            <div class="wb-group-label">
-                                <span>Target Export Adapters</span>
-                                <span id="wbNetCounter">14 active</span>
-                            </div>
-                            <div class="network-tags" id="wbNetTags">
-                                <span class="net-pill">AppLovin</span>
-                                <span class="net-pill">Google Ads</span>
-                                <span class="net-pill">Meta</span>
-                                <span class="net-pill">Mintegral</span>
-                                <span class="net-pill">Unity Ads</span>
-                                <span class="net-pill">TikTok</span>
-                                <span class="net-pill">ironSource</span>
-                                <span class="net-pill">Liftoff</span>
-                                <span class="net-pill">Moloco</span>
-                                <span class="net-pill">Pangle</span>
-                                <span class="net-pill">Snapchat</span>
-                                <span class="net-pill">Chartboost</span>
-                                <span class="net-pill">DT Exchange</span>
-                                <span class="net-pill">InMobi</span>
-                            </div>
-                        </div>
-
-                        <div class="wb-action-row">
-                            <button type="button" class="btn-solid" id="wbCompileBtn">Run Compiler Simulation</button>
-                            <span class="wb-log" id="wbLog">Edit any field above to inspect live End-Card patching.</span>
-                        </div>
-                    </div>
-
-                    <!-- Live Morphing Device Preview -->
-                    <div class="wb-stage">
-                        <div class="wb-stage-top">
-                            <span class="wb-stage-label">Live End-Card Preview</span>
-                            <div class="wb-orient-switch">
-                                <button type="button" class="wb-orient-btn active" id="wbPortBtn">Portrait</button>
-                                <button type="button" class="wb-orient-btn" id="wbLandBtn">Landscape</button>
-                            </div>
-                        </div>
-
-                        <div class="preview-hardware" id="previewHardware">
-                            <div class="hw-island"></div>
-                            <span class="hw-endcard-pill">END CARD</span>
-
-                            <div class="hw-app-icon" id="hwAppIcon">
-                                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M17 12a5 5 0 1 1-1.8-3.8"/><circle cx="12" cy="12" r="1.5"/></svg>
-                            </div>
-
-                            <div class="hw-meta">
-                                <div class="hw-title" id="hwTitle">Rotate Ring</div>
-                                <div class="hw-sub" id="hwSub">Untangle every circle to clear</div>
-                                <button type="button" class="hw-cta" id="hwCtaBtn">Download Free</button>
-                            </div>
-                        </div>
-
-                        <div class="wb-telemetry">
-                            <span>CTA Hook</span>
-                            <span id="wbTelemetryUrl">Click CTA button to test redirect hook</span>
-                        </div>
-                    </div>
+            <div class="marquee-label">Supported Export Platforms</div>
+            <div class="marquee-mask">
+                <div class="marquee-track">
+                    <span class="net-badge">AppLovin</span>
+                    <span class="net-badge">Google Ads</span>
+                    <span class="net-badge">Meta Ads</span>
+                    <span class="net-badge">Mintegral</span>
+                    <span class="net-badge">Unity Ads</span>
+                    <span class="net-badge">ironSource</span>
+                    <span class="net-badge">TikTok</span>
+                    <span class="net-badge">Liftoff (Vungle)</span>
+                    <span class="net-badge">Moloco</span>
+                    <span class="net-badge">Pangle</span>
+                    <span class="net-badge">Snapchat</span>
+                    <span class="net-badge">Chartboost</span>
+                    <span class="net-badge">Digital Turbine</span>
+                    <span class="net-badge">InMobi</span>
+                    <!-- Seamless Loop Duplicate -->
+                    <span class="net-badge">AppLovin</span>
+                    <span class="net-badge">Google Ads</span>
+                    <span class="net-badge">Meta Ads</span>
+                    <span class="net-badge">Mintegral</span>
+                    <span class="net-badge">Unity Ads</span>
+                    <span class="net-badge">ironSource</span>
+                    <span class="net-badge">TikTok</span>
+                    <span class="net-badge">Liftoff (Vungle)</span>
+                    <span class="net-badge">Moloco</span>
+                    <span class="net-badge">Pangle</span>
+                    <span class="net-badge">Snapchat</span>
+                    <span class="net-badge">Chartboost</span>
+                    <span class="net-badge">Digital Turbine</span>
+                    <span class="net-badge">InMobi</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 03 / Experience & Background -->
-    <section class="section" id="experience">
-        <div class="container">
-            <div class="section-header reveal">
-                <div>
-                    <span class="section-index">03 / Career &amp; Education</span>
-                    <h2 class="section-title">Engineering Experience</h2>
-                </div>
+    <!-- Contact Info -->
+    <section class="contact-section reveal-section" id="contact">
+        <div class="contact-card">
+            <div class="contact-info">
+                <h2>Tariq Niaz</h2>
+                <p>tariqniaz376@gmail.com</p>
             </div>
 
-            <div class="exp-list">
-                <div class="exp-row reveal">
-                    <div class="exp-date">Aug 2025 — Present</div>
-                    <div class="exp-role">
-                        <h3>Playable Ads Developer</h3>
-                        <p>Developing 60fps 2D/3D playable creatives with Unity and Luna Playworks, optimizing draw calls and WebGL memory for sub-2MB/5MB compliance, and building automated MRAID/SDK packaging workflows across 14+ ad networks.</p>
-                    </div>
-                    <div class="exp-org">Mobify Pakistan</div>
-                </div>
-
-                <div class="exp-row reveal">
-                    <div class="exp-date">Feb 2025 — Jul 2025</div>
-                    <div class="exp-role">
-                        <h3>Unity Game Developer</h3>
-                        <p>Engineered interactive 3D gameplay systems, AR/VR mechanics, responsive UI architectures, and rendering optimizations for mobile production milestones.</p>
-                    </div>
-                    <div class="exp-org">AKSUM Technologies</div>
-                </div>
-
-                <div class="exp-row reveal">
-                    <div class="exp-date">Aug 2024 — Jan 2025</div>
-                    <div class="exp-role">
-                        <h3>Unity Game Developer</h3>
-                        <p>Built mobile and desktop titles in Unity C#, integrating physics controllers, profiling frame bottlenecks, and shipping cross-platform builds.</p>
-                    </div>
-                    <div class="exp-org">Apex Bound Studio</div>
-                </div>
-
-                <div class="exp-row reveal">
-                    <div class="exp-date">2020 — 2024</div>
-                    <div class="exp-role">
-                        <h3>B.S. in Software Engineering</h3>
-                        <p>CGPA 3.54 / 4.00 · Recipient of the Ignite National Technology Fund Award for Unity-based Augmented Reality Final Year Project.</p>
-                    </div>
-                    <div class="exp-org">University of Haripur</div>
-                </div>
+            <div class="contact-actions">
+                <a href="mailto:tariqniaz376@gmail.com" class="contact-pill primary">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg>
+                    <span>Email Me</span>
+                </a>
+                <button type="button" class="contact-pill secondary" id="copyEmailBtn">
+                    <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span id="copyEmailText">Copy Email</span>
+                </button>
+                <a href="https://github.com/Tariq-Niaz" target="_blank" rel="noopener noreferrer" class="contact-pill secondary">
+                    <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    <span>GitHub</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Contact -->
-    <section class="contact-panel" id="contact">
-        <div class="container contact-inner reveal">
-            <div>
-                <h2>Let’s talk engineering.</h2>
-                <p>Open to Playable Ads Developer, Creative Technologist, and Unity Engineer roles.</p>
-            </div>
-            <div class="contact-links">
-                <a href="mailto:tariqniaz376@gmail.com" class="btn-solid">tariqniaz376@gmail.com</a>
-                <a href="https://github.com/Tariq-Niaz" target="_blank" rel="noopener noreferrer" class="btn-ghost">github.com/Tariq-Niaz</a>
-            </div>
-        </div>
-    </section>
-</main>
+    <footer class="site-footer">
+        <p>© 2026 Tariq Niaz. All rights reserved.</p>
+    </footer>
 
-<footer class="bottom-bar">
-    <div class="container bottom-flex">
-        <span>© 2026 Tariq Niaz. All playable creatives encrypted &amp; domain-locked.</span>
-        <span class="mono">Unity · Luna Playworks · WebGL · MRAID 3.0</span>
-    </div>
-</footer>
+</div>
 
-<!-- Isolated Playable Simulator Modal -->
+<!-- Isolated Player Wrapper -->
 <div class="player-wrapper" id="playerWrapper">
     <div class="player-topbar">
         <div class="topbar-info">
-            <span class="topbar-title" id="topbarTitle">Playable Title</span>
+            <span class="topbar-title" id="topbarTitle">Game Title</span>
             <span class="topbar-mode-badge" id="topbarModeBadge">Mode</span>
         </div>
-        <div class="topbar-actions">
-            <button type="button" class="modal-btn restart" onclick="restartAd()">Restart</button>
-            <button type="button" class="modal-btn close" onclick="closeAd()">Close</button>
+        <div class="topbar-btns">
+            <button type="button" class="restart-btn" onclick="restartAd()">Restart</button>
+            <button type="button" class="close-btn" onclick="closeAd()">Exit Ad</button>
         </div>
     </div>
 
     <div class="player-stage">
         <div class="screen-container" id="screenContainer">
-            <div class="sim-loader" id="simLoader">
-                <div class="spinner"></div>
-                <span>Decrypting &amp; booting WebGL build...</span>
+            <div class="ad-loader" id="adLoader">
+                <div class="ad-spinner"></div>
+                <span>Loading playable...</span>
             </div>
             <iframe id="player" allow="autoplay; fullscreen"></iframe>
         </div>
     </div>
 
-    <!-- Mobile-Only Orientation Prompt -->
+    <!-- Mobile-Only Orientation Overlay -->
     <div class="orientation-overlay" id="orientationOverlay">
         <div class="phone-icon"></div>
-        <h2 id="overlayTitle">Rotate Device</h2>
-        <p id="overlayDesc">Turn your phone to match this creative's orientation.</p>
+        <h2 id="overlayTitle">Please Rotate Your Device</h2>
+        <p id="overlayDesc">Turn your phone to play this playable ad.</p>
     </div>
 </div>
 
 <script>
     /* =========================================================================
-       1. SCROLL REVEAL & CURSOR-TRACKING SPECULAR CARDS
+       1. STAGGERED CARD REVEAL, CURSOR GLOW & LIQUID FILTER TABS
     ========================================================================= */
-    const revealEls = document.querySelectorAll(".reveal");
-    const revealObserver = new IntersectionObserver((entries) => {
+    const cards = Array.from(document.querySelectorAll(".card"));
+    const cardsContainer = document.getElementById("cardsContainer");
+    const filterBtns = Array.from(document.querySelectorAll("#filterBar .filter-btn"));
+    const filterSlider = document.getElementById("filterSlider");
+
+    // Staggered entrance on load / scroll
+    const cardObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                revealObserver.unobserve(entry.target);
+                const idx = Number(entry.target.dataset.stagger || 0);
+                setTimeout(() => {
+                    entry.target.classList.add("card-visible");
+                }, idx * 35);
+                cardObserver.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    }, { threshold: 0.06 });
 
-    revealEls.forEach((el) => revealObserver.observe(el));
+    cards.forEach((card, i) => {
+        card.dataset.stagger = i % 8;
+        cardObserver.observe(card);
+    });
 
-    const cardsGrid = document.getElementById("cardsGrid");
-    const pCards = Array.from(document.querySelectorAll(".p-card"));
+    // Reveal sections smoothly on scroll
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                sectionObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
 
-    cardsGrid.addEventListener("mousemove", (e) => {
-        for (const card of pCards) {
-            if (card.classList.contains("filtered-out")) continue;
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-            card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    document.querySelectorAll(".reveal-section").forEach((sec) => sectionObserver.observe(sec));
+
+    // Cursor-tracking spotlight on cards
+    cardsContainer.addEventListener("mousemove", (e) => {
+        for (const card of cards) {
+            if (card.classList.contains("card-hidden")) continue;
+            const r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+            card.style.setProperty("--my", `${e.clientY - r.top}px`);
         }
     });
 
-    /* =========================================================================
-       2. SLIDING PILL TABS & INSTANT FILTERING
-    ========================================================================= */
-    const tabBtns = Array.from(document.querySelectorAll("#orientTabs .tab-btn"));
-    const tabGlider = document.getElementById("tabGlider");
-    const genreChips = Array.from(document.querySelectorAll("#genreChips .genre-chip"));
-    const searchInput = document.getElementById("searchInput");
-    const countReadout = document.getElementById("countReadout");
-    const emptyState = document.getElementById("emptyState");
-
-    let activeOrient = "all";
-    let activeGenre = "all";
-
-    function moveGlider(targetBtn) {
-        if (!targetBtn) return;
-        tabGlider.style.width = `${targetBtn.offsetWidth}px`;
-        tabGlider.style.transform = `translate3d(${targetBtn.offsetLeft - 4}px, 0, 0)`;
+    // Sliding filter pill indicator
+    function updateSlider(activeBtn) {
+        if (!activeBtn) return;
+        filterSlider.style.width = `${activeBtn.offsetWidth}px`;
+        filterSlider.style.transform = `translate3d(${activeBtn.offsetLeft - 5}px, 0, 0)`;
     }
 
-    window.addEventListener("load", () => moveGlider(document.querySelector("#orientTabs .tab-btn.active")));
-    window.addEventListener("resize", () => moveGlider(document.querySelector("#orientTabs .tab-btn.active")));
-    moveGlider(tabBtns[0]);
+    window.addEventListener("load", () => updateSlider(document.querySelector("#filterBar .filter-btn.active")));
+    window.addEventListener("resize", () => updateSlider(document.querySelector("#filterBar .filter-btn.active")));
+    updateSlider(filterBtns[0]);
 
-    function applyFilters() {
-        const q = (searchInput.value || "").trim().toLowerCase();
-        let shown = 0;
-
-        pCards.forEach((card) => {
-            const matchOrient = activeOrient === "all" || card.dataset.orient === activeOrient;
-            const matchGenre = activeGenre === "all" || card.dataset.genre === activeGenre;
-            const matchQuery = !q || card.innerText.toLowerCase().includes(q);
-
-            if (matchOrient && matchGenre && matchQuery) {
-                card.classList.remove("filtered-out");
-                card.classList.add("is-visible");
-                shown++;
-            } else {
-                card.classList.add("filtered-out");
-            }
-        });
-
-        countReadout.textContent = `${shown} / ${pCards.length} builds`;
-        emptyState.style.display = shown === 0 ? "block" : "none";
-    }
-
-    tabBtns.forEach((btn) => {
+    filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-            tabBtns.forEach((b) => b.classList.remove("active"));
+            filterBtns.forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
-            moveGlider(btn);
-            activeOrient = btn.dataset.orient;
-            applyFilters();
+            updateSlider(btn);
+
+            const mode = btn.dataset.filter;
+            let visibleIdx = 0;
+
+            cards.forEach((card) => {
+                const match = mode === "all" || card.dataset.orient === mode;
+                if (match) {
+                    card.classList.remove("card-hidden", "card-visible");
+                    const delay = (visibleIdx % 12) * 28;
+                    visibleIdx++;
+                    requestAnimationFrame(() => {
+                        setTimeout(() => card.classList.add("card-visible"), delay);
+                    });
+                } else {
+                    card.classList.add("card-hidden");
+                }
+            });
         });
     });
 
-    genreChips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-            genreChips.forEach((c) => c.classList.remove("active"));
-            chip.classList.add("active");
-            activeGenre = chip.dataset.genre;
-            applyFilters();
-        });
-    });
-
-    searchInput.addEventListener("input", applyFilters);
-
-    /* =========================================================================
-       3. INTERACTIVE CONVERTER & END-CARD WORKBENCH
-    ========================================================================= */
-    const ICON_SVGS = {
-        ring: `<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M17 12a5 5 0 1 1-1.8-3.8"/><circle cx="12" cy="12" r="1.5"/></svg>`,
-        grid: `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>`,
-        bolt: `<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
-    };
-
-    const previewHardware = document.getElementById("previewHardware");
-    const hwAppIcon = document.getElementById("hwAppIcon");
-    const hwTitle = document.getElementById("hwTitle");
-    const hwSub = document.getElementById("hwSub");
-    const hwCtaBtn = document.getElementById("hwCtaBtn");
-    const wbLog = document.getElementById("wbLog");
-    const wbTelemetryUrl = document.getElementById("wbTelemetryUrl");
-
-    const wbTitleInput = document.getElementById("wbTitleInput");
-    const wbSubInput = document.getElementById("wbSubInput");
-    const wbCtaInput = document.getElementById("wbCtaInput");
-    const wbAndroidInput = document.getElementById("wbAndroidInput");
-    const wbIosInput = document.getElementById("wbIosInput");
-    const wbIconUpload = document.getElementById("wbIconUpload");
-    const swatchBtns = document.querySelectorAll("#iconSwatches .swatch-btn");
-
-    wbTitleInput.addEventListener("input", () => {
-        hwTitle.textContent = wbTitleInput.value || "Untitled Playable";
-        wbLog.textContent = `Patched End-Card title -> "${hwTitle.textContent}"`;
-    });
-
-    wbSubInput.addEventListener("input", () => {
-        hwSub.textContent = wbSubInput.value || "";
-    });
-
-    wbCtaInput.addEventListener("input", () => {
-        hwCtaBtn.textContent = wbCtaInput.value || "Install";
-    });
-
-    swatchBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            swatchBtns.forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            hwAppIcon.innerHTML = ICON_SVGS[btn.dataset.icon];
-            hwAppIcon.style.transform = "scale(0.92)";
-            setTimeout(() => { hwAppIcon.style.transform = "scale(1)"; }, 140);
-            wbLog.textContent = "Replaced embedded End-Card icon vector in bundle.";
-        });
-    });
-
-    wbIconUpload.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            swatchBtns.forEach((b) => b.classList.remove("active"));
-            hwAppIcon.innerHTML = `<img src="${ev.target.result}" alt="App Icon">`;
-            wbLog.textContent = `Inlined Base64 icon (${file.name}) onto End Card.`;
-        };
-        reader.readAsDataURL(file);
-    });
-
-    const wbPortBtn = document.getElementById("wbPortBtn");
-    const wbLandBtn = document.getElementById("wbLandBtn");
-
-    wbPortBtn.addEventListener("click", () => {
-        wbPortBtn.classList.add("active");
-        wbLandBtn.classList.remove("active");
-        previewHardware.classList.remove("is-landscape");
-    });
-
-    wbLandBtn.addEventListener("click", () => {
-        wbLandBtn.classList.add("active");
-        wbPortBtn.classList.remove("active");
-        previewHardware.classList.add("is-landscape");
-    });
-
-    const netPills = Array.from(document.querySelectorAll("#wbNetTags .net-pill"));
-    const wbNetCounter = document.getElementById("wbNetCounter");
-
-    netPills.forEach((pill) => {
-        pill.addEventListener("click", () => {
-            pill.classList.toggle("muted");
-            const active = netPills.filter((p) => !p.classList.contains("muted")).length;
-            wbNetCounter.textContent = `${active} active`;
-        });
-    });
-
-    hwCtaBtn.addEventListener("click", () => {
-        const isApple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
-        const url = isApple ? (wbIosInput.value || wbAndroidInput.value) : (wbAndroidInput.value || wbIosInput.value);
-        wbTelemetryUrl.textContent = `mraid.open -> ${url}`;
-        wbLog.textContent = `Verified CTA click redirect -> ${url}`;
-    });
-
-    document.getElementById("wbCompileBtn").addEventListener("click", () => {
-        const activePills = netPills.filter((p) => !p.classList.contains("muted"));
-        wbLog.textContent = "Compiling network adapters & injecting End-Card overrides...";
-        activePills.forEach((pill, idx) => {
-            setTimeout(() => {
-                pill.classList.add("compiling");
-                setTimeout(() => pill.classList.remove("compiling"), 240);
-            }, idx * 35);
-        });
-        setTimeout(() => {
-            wbLog.textContent = `Compiled ${activePills.length} compliant packages (0 external requests, MRAID 3.0 verified).`;
-        }, activePills.length * 35 + 180);
+    // Copy Email Button
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const copyEmailText = document.getElementById("copyEmailText");
+    copyEmailBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText("tariqniaz376@gmail.com").then(() => {
+            copyEmailText.textContent = "Copied!";
+            setTimeout(() => { copyEmailText.textContent = "Copy Email"; }, 1800);
+        }).catch(() => {});
     });
 
     /* =========================================================================
-       4. ENCRYPTED VAULT PLAYABLE SIMULATOR
+       2. SECURE VAULT PLAYABLE PLAYER & SIMULATOR
     ========================================================================= */
     const playerWrapper = document.getElementById("playerWrapper");
     const screenContainer = document.getElementById("screenContainer");
     const iframe = document.getElementById("player");
-    const simLoader = document.getElementById("simLoader");
+    const adLoader = document.getElementById("adLoader");
     const topbarTitle = document.getElementById("topbarTitle");
     const topbarModeBadge = document.getElementById("topbarModeBadge");
     const orientationOverlay = document.getElementById("orientationOverlay");
@@ -3029,7 +1764,7 @@
 
     let currentRequiredOrientation = null;
     let currentBlobUrl = null;
-    let lastAdArgs = null;
+    let lastOpenedAd = null;
 
     const VAULT_KEY = [0x54, 0x61, 0x72, 0x69, 0x71, 0x4e, 0x69, 0x61, 0x7a, 0x50, 0x6c, 0x61, 0x79, 0x61, 0x62, 0x6c, 0x65, 0x41, 0x64, 0x73, 0x56, 0x61, 0x75, 0x6c, 0x74, 0x32, 0x30, 0x32, 0x36, 0x21, 0x23, 0x24];
     function decryptVault(bytes) {
@@ -3045,24 +1780,26 @@
         const ua = navigator.userAgent || '';
         const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
         const isDesktopPlatform = /Macintosh|Windows NT|X11|Linux x86_64/i.test(ua) && !isTouch;
-        if (isDesktopPlatform) return false;
+        if (isDesktopPlatform) {
+            return false;
+        }
         const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
         return isMobileUA || (isTouch && window.innerWidth <= 820);
     }
 
     iframe.addEventListener("load", () => {
         if (iframe.src && iframe.src !== "about:blank") {
-            simLoader.classList.add("hidden");
+            adLoader.classList.add("hidden");
         }
     });
 
     async function openAd(adPath, orientation, title) {
-        lastAdArgs = { adPath, orientation, title };
+        lastOpenedAd = { adPath, orientation, title };
         currentRequiredOrientation = orientation;
         const mobile = isMobileDevice();
 
-        topbarTitle.textContent = title || "Playable Ad";
-        topbarModeBadge.textContent = orientation.toUpperCase() + (mobile ? " · MOBILE" : " · SIMULATOR");
+        topbarTitle.innerText = title || "Playable Ad";
+        topbarModeBadge.innerText = orientation.toUpperCase() + (mobile ? " (Mobile)" : " (Desktop Preview)");
 
         if (mobile) {
             playerWrapper.classList.add("mobile-mode");
@@ -3072,7 +1809,7 @@
             screenContainer.className = "screen-container " + (orientation === "portrait" ? "desktop-portrait" : "desktop-landscape");
         }
 
-        simLoader.classList.remove("hidden");
+        adLoader.classList.remove("hidden");
         document.body.classList.add("ad-active");
         playerWrapper.classList.add("open");
 
@@ -3091,7 +1828,7 @@
             iframe.src = currentBlobUrl;
         } catch (e) {
             console.error("Secure loader error:", e);
-            simLoader.classList.add("hidden");
+            adLoader.classList.add("hidden");
         }
 
         if (mobile) {
@@ -3116,8 +1853,8 @@
     }
 
     function restartAd() {
-        if (lastAdArgs) {
-            openAd(lastAdArgs.adPath, lastAdArgs.orientation, lastAdArgs.title);
+        if (lastOpenedAd) {
+            openAd(lastOpenedAd.adPath, lastOpenedAd.orientation, lastOpenedAd.title);
         }
     }
 
@@ -3126,20 +1863,25 @@
             orientationOverlay.classList.remove("active");
             return;
         }
+
         const isLandscape = window.innerWidth > window.innerHeight;
         let isMismatch = false;
 
         if (currentRequiredOrientation === "landscape" && !isLandscape) {
             isMismatch = true;
-            overlayTitle.textContent = "Rotate to Landscape";
-            overlayDesc.textContent = "Turn your phone horizontally to play this creative.";
+            overlayTitle.innerText = "Rotate to Landscape";
+            overlayDesc.innerText = "Please turn your phone horizontally to play this ad.";
         } else if (currentRequiredOrientation === "portrait" && isLandscape) {
             isMismatch = true;
-            overlayTitle.textContent = "Rotate to Portrait";
-            overlayDesc.textContent = "Turn your phone vertically to play this creative.";
+            overlayTitle.innerText = "Rotate to Portrait";
+            overlayDesc.innerText = "Please turn your phone vertically to play this ad.";
         }
 
-        orientationOverlay.classList.toggle("active", isMismatch);
+        if (isMismatch) {
+            orientationOverlay.classList.add("active");
+        } else {
+            orientationOverlay.classList.remove("active");
+        }
     }
 
     function closeAd() {
@@ -3155,7 +1897,7 @@
                 }
                 iframe.src = "about:blank";
             }
-        }, 320);
+        }, 300);
 
         window.removeEventListener("resize", checkOrientationMismatch);
         window.removeEventListener("orientationchange", checkOrientationMismatch);
@@ -3168,25 +1910,24 @@
                 document.webkitExitFullscreen().catch(() => {});
             }
         }
+
         if (screen.orientation && screen.orientation.unlock) {
             screen.orientation.unlock();
         }
     }
 
-    /* =========================================================================
-       5. SOURCE & SHORTCUT PROTECTION
-    ========================================================================= */
+    // Source protection: Prevent right-click, saving, inspection shortcuts
     document.addEventListener("contextmenu", (e) => e.preventDefault());
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && playerWrapper.classList.contains("open")) {
             closeAd();
             return;
         }
-        if ((e.ctrlKey || e.metaKey) && ["s", "S", "u", "U", "p", "P"].includes(e.key)) {
+        if ((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "S" || e.key === "u" || e.key === "U" || e.key === "p" || e.key === "P")) {
             e.preventDefault();
             return false;
         }
-        if (e.key === "F12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["I", "i", "J", "j", "C", "c"].includes(e.key))) {
+        if (e.key === "F12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "I" || e.key === "i" || e.key === "J" || e.key === "j" || e.key === "C" || e.key === "c"))) {
             e.preventDefault();
             return false;
         }

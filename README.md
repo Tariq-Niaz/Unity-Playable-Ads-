@@ -1,54 +1,49 @@
-# Tariq Niaz — Playable Ads & Unity Engineer
+# Unity Playable Ads Portfolio
 
-Interactive portfolio of **24 shipped Unity Playworks (Luna) & WebGL playable creatives**, alongside **PlayableKit**—a custom multi-network playable ad compiler, live device simulator, store CTA link swapper, and End-Card icon & title patcher.
+Interactive 2D & 3D playable ads developed with Unity & Luna, optimized for cross-network mobile ad platforms.
 
-**Live Portfolio**: [https://tariq-niaz.github.io/Unity-Playable-Ads-/](https://tariq-niaz.github.io/Unity-Playable-Ads-/)
+**Live Showcase**: [https://tariq-niaz.github.io/Unity-Playable-Ads-/](https://tariq-niaz.github.io/Unity-Playable-Ads-/)
 
----
+## Custom Multi-Platform Luna Converter Tool
 
-## PlayableKit — Custom Luna Multi-Network Compiler
+Alongside playable development, I built a custom converter tool to prepare Unity Luna builds for 14+ ad networks without rebuilding in Unity:
 
-Engineered with Electron and Node.js to automate cross-network playable packaging without Unity source re-exports:
+- **All-Platform Conversion**: Exports ready-to-upload packages for AppLovin, Google Ads, Meta, Mintegral, Unity Ads, ironSource, TikTok, Liftoff, Moloco, Pangle, Snapchat, Chartboost, Digital Turbine, and InMobi.
+- **Live Playable Preview**: Previews playable builds in Portrait and Landscape orientations with live CTA verification and file size checks.
+- **Store Link Swapper**: Updates iOS App Store and Android Google Play destination URLs directly inside compiled builds.
+- **End-Card Icon & Title Customization**: Changes the app icon and game title on the playable end card directly on existing builds.
 
-- **14+ Platform Adapters**: Compiles a single Luna export into compliant bundles for AppLovin, Google Ads (DV360), Meta, Mintegral (Playturbo), Unity Ads, TikTok, ironSource, Liftoff (Vungle), Moloco, Pangle, Snapchat, Chartboost, DT Exchange, and InMobi.
-- **Live Playable Device Preview**: Sandboxed portrait/landscape simulator with frame reload, file-size validation (`≤2MB` / `≤5MB`), and real-time MRAID & CTA click telemetry.
-- **Store CTA Link Swapper**: Scans compiled `.html` and `.zip` builds to detect and retarget Android Google Play and iOS App Store links across `MRAID`, `DAPI`, `ExitApi`, `FbPlayableAd`, and `window.install()`.
-- **End-Card Icon & Title Editor**: Patches Base64-inlined App Icons and End-Card Game Titles directly inside compiled HTML bundles.
+## Featured Playable Ads
 
----
-
-## Selected Playable Creatives (24 Builds)
-
-| # | Creative | Orientation | Category |
+| # | Playable Ad | Orientation | Description |
 | :---: | :--- | :---: | :--- |
-| 01 | **Mini Car** | Landscape | Arcade Racing |
-| 02 | **Bike Stunt** | Landscape | 3D Physics Stunt |
-| 03 | **Football Multiplayer** | Portrait | Sports Physics |
-| 04 | **MeoDoku** | Portrait | Block Sudoku |
-| 05 | **Rotate Ring** | Portrait | Spatial Logic |
-| 06 | **Ludo** | Portrait | Board Strategy |
-| 07 | **One Line** | Portrait | Graph Topology |
-| 08 | **Makeup Game** | Portrait | Interactive Styling |
-| 09 | **Hunting** | Landscape | Projectile Physics |
-| 10 | **Police Car Simulator** | Landscape | Pursuit Simulation |
-| 11 | **Parking Simulator** | Landscape | Precision Driving |
-| 12 | **MRBRG** | Portrait | Highway Moto |
-| 13 | **Moto Racer Forest** | Portrait | Offroad Trail |
-| 14 | **Moto Racer Desert** | Portrait | Dune Racing |
-| 15 | **Truck Simulator** | Landscape | Heavy Freight |
-| 16 | **3D Truck Simulator** | Landscape | Terrain Rig Sim |
-| 17 | **Modern Bus Simulator** | Landscape | Transit Sim I |
-| 18 | **Modern Bus Simulator 2** | Landscape | Transit Sim II |
-| 19 | **Modern Bus Simulator 3** | Landscape | Transit Sim III |
-| 20 | **Dress Up** | Portrait | Fashion Choice |
-| 21 | **Moto Bike** | Landscape | First-Person Moto |
-| 22 | **Sniper 3D** | Landscape | Tactical Scope |
-| 23 | **Arrow** | Portrait | Directional Maze |
-| 24 | **Arrow II** | Portrait | Spatial Escape |
-
----
+| **1** | **Mini Car** | Landscape | Exciting arcade raceway steering & endless mini car traffic driving |
+| **2** | **Bike Stunt** | Landscape | Extreme 3D motorcycle stunt tracks, ramp jumps & physics balance challenge |
+| **3** | **Football Multiplayer** | Portrait | Competitive multiplayer penalty shootout, curve flick kicks & goalkeeper duel |
+| **4** | **MeoDoku** | Portrait | Adorable cat-themed block sudoku puzzle & brain-teasing grid placement |
+| **5** | **Rotate Ring** | Portrait | Satisfying concentric circle rotation & ring unlocking brain puzzle |
+| **6** | **Ludo** | Portrait | Interactive dice roll & classic board game playable ad creative |
+| **7** | **One Line** | Portrait | Single-stroke line drawing & dot connection brain teaser puzzle |
+| **8** | **Makeup Game** | Portrait | Interactive beauty salon makeover & stylish fashion dress up playable ad |
+| **9** | **Hunting** | Landscape | Slingshot physics & catapult animal target hunting playable ad |
+| **10** | **Police Car Simulator** | Landscape | Dynamic police cruiser driving, steering, and siren mission playable |
+| **11** | **Parking Simulator** | Landscape | Precision sports car steering & realistic parking simulation |
+| **12** | **MRBRG** | Portrait | Dynamic highway moto racer bike racing and traffic dodging simulation |
+| **13** | **Moto Racer Forest** | Portrait | High-speed offroad forest motorcycle racing & obstacle navigation |
+| **14** | **Moto Racer Desert** | Portrait | Thrilling desert sand dune motorcycle racing and stunt challenge |
+| **15** | **Truck Simulator** | Landscape | Highway heavy cargo transport & oil tanker driving simulation |
+| **16** | **3D Truck Simulator** | Landscape | Euro offroad heavy trailer simulation & 3D realistic terrain driving |
+| **17** | **Modern Bus Simulator** | Landscape | City coach bus driving, passenger terminal pickup & highway route navigation |
+| **18** | **Modern Bus Simulator 2** | Landscape | Precision coach bus steering, traffic lane maneuvering & station docking |
+| **19** | **Modern Bus Simulator 3** | Landscape | 3D luxury bus driving master & realistic urban transit simulator challenge |
+| **20** | **Dress Up** | Portrait | Glamorous runway styling, wardrobe dress-up & accessory matching |
+| **21** | **Moto Bike** | Landscape | High-speed highway traffic racer motorcycle playable ad |
+| **22** | **Sniper 3D** | Landscape | Tactical long-range sniper scope aiming & slow-motion target elimination |
+| **23** | **Arrow** | Portrait | Mind-bending directional arrow escape & maze routing puzzle |
+| **24** | **Arrow (Variation)** | Portrait | Logical path unlocking & sequential arrow escape puzzle |
 
 ## Contact
 
-**Tariq Niaz** — Playable Ads & Unity Developer  
-Email: [tariqniaz376@gmail.com](mailto:tariqniaz376@gmail.com) · GitHub: [@Tariq-Niaz](https://github.com/Tariq-Niaz)
+**Tariq Niaz**  
+Email: [tariqniaz376@gmail.com](mailto:tariqniaz376@gmail.com)  
+GitHub: [@Tariq-Niaz](https://github.com/Tariq-Niaz)
