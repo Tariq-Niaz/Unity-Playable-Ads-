@@ -1,61 +1,54 @@
-# 🎮 Tariq Niaz — Playable Ads Portfolio & Custom Luna Converter Studio
+# Tariq Niaz — Playable Ads & Unity Engineer
 
-A curated showcase of **24 high-converting interactive playable ads** built with **Unity Playworks (Luna)**, WebGL, and HTML5—paired with **PlayableKit Studio**, a custom multi-platform playable converter, live device previewer, CTA store link swapper, and End-Card icon & title editor.
+Interactive portfolio of **24 shipped Unity Playworks (Luna) & WebGL playable creatives**, alongside **PlayableKit**—a custom multi-network playable ad compiler, live device simulator, store CTA link swapper, and End-Card icon & title patcher.
 
-🌐 **Live Interactive Portfolio**: [https://tariq-niaz.github.io/Unity-Playable-Ads-/](https://tariq-niaz.github.io/Unity-Playable-Ads-/)
-
----
-
-## ⚡ Custom Tooling: PlayableKit — Luna Playable Converter & End-Card Studio
-
-Built from scratch to streamline playable ad production and UA scaling without reopening Unity source projects:
-
-- **🌐 1-to-14+ Ad Platform Conversion**: Converts a single Unity Luna export into ready-to-upload packages for **AppLovin, Google Ads (DV360), Meta (Facebook/Instagram), Mintegral (Playturbo), Unity Ads, TikTok, ironSource, Liftoff (Vungle), Pangle, Moloco, Snapchat, Chartboost, Digital Turbine, and InMobi**.
-- **📱 Live Interactive Playable Preview**: Built-in iPhone & iPad simulator with Portrait/Landscape switching, instant frame reload, pre-flight size validation, and real-time CTA click & lifecycle monitoring.
-- **🔗 Instant Store Link & CTA Swapper**: Scans compiled `.html` and `.zip` playable builds to detect and swap Android Google Play & iOS App Store URLs across `MRAID`, `DAPI`, `ExitApi`, `FbPlayableAd`, `window.install()`, and `Luna.Unity.Playable` hooks.
-- **🎨 End-Card Icon & Title Customizer**: Directly replace the **App Icon** and edit the **Game Title / CTA Text** on the playable's End Card inside compiled builds for rapid A/B testing, regional launches, and publisher rebranding.
+**Live Portfolio**: [https://tariq-niaz.github.io/Unity-Playable-Ads-/](https://tariq-niaz.github.io/Unity-Playable-Ads-/)
 
 ---
 
-## 🕹️ Featured Playable Ads (24 Live Creatives)
+## PlayableKit — Custom Luna Multi-Network Compiler
 
-| # | Playable Ad | Orientation | Genre / Mechanics |
+Engineered with Electron and Node.js to automate cross-network playable packaging without Unity source re-exports:
+
+- **14+ Platform Adapters**: Compiles a single Luna export into compliant bundles for AppLovin, Google Ads (DV360), Meta, Mintegral (Playturbo), Unity Ads, TikTok, ironSource, Liftoff (Vungle), Moloco, Pangle, Snapchat, Chartboost, DT Exchange, and InMobi.
+- **Live Playable Device Preview**: Sandboxed portrait/landscape simulator with frame reload, file-size validation (`≤2MB` / `≤5MB`), and real-time MRAID & CTA click telemetry.
+- **Store CTA Link Swapper**: Scans compiled `.html` and `.zip` builds to detect and retarget Android Google Play and iOS App Store links across `MRAID`, `DAPI`, `ExitApi`, `FbPlayableAd`, and `window.install()`.
+- **End-Card Icon & Title Editor**: Patches Base64-inlined App Icons and End-Card Game Titles directly inside compiled HTML bundles.
+
+---
+
+## Selected Playable Creatives (24 Builds)
+
+| # | Creative | Orientation | Category |
 | :---: | :--- | :---: | :--- |
-| **1** | **Mini Car** | 🖥️ Landscape | Exciting arcade raceway steering & endless mini car traffic driving |
-| **2** | **Bike Stunt** | 🖥️ Landscape | Extreme 3D motorcycle stunt tracks, ramp jumps & physics balance challenge |
-| **3** | **Football Multiplayer** | 📱 Portrait | Competitive multiplayer penalty shootout, curve flick kicks & goalkeeper duel |
-| **4** | **MeoDoku** | 📱 Portrait | Adorable cat-themed block sudoku puzzle & brain-teasing grid placement |
-| **5** | **Rotate Ring** | 📱 Portrait | Satisfying concentric circle rotation & ring unlocking brain puzzle |
-| **6** | **Ludo** | 📱 Portrait | Interactive dice roll & classic board game playable |
-| **7** | **One Line** | 📱 Portrait | Single-stroke line drawing & dot connection brain teaser puzzle |
-| **8** | **Makeup Game: Fashion Makeover** | 📱 Portrait | Interactive beauty salon makeover & stylish fashion dress up |
-| **9** | **Hunting** | 🖥️ Landscape | Physics-driven slingshot & catapult animal target hunting |
-| **10** | **Police Car Simulator** | 🖥️ Landscape | Dynamic police cruiser driving, steering, and siren mission playable |
-| **11** | **Parking Simulator** | 🖥️ Landscape | Precision sports car steering & realistic parking simulation |
-| **12** | **MRBRG: Bike Racing** | 📱 Portrait | Dynamic highway moto racer bike racing and traffic dodging simulation |
-| **13** | **Moto Racer Forest** | 📱 Portrait | High-speed offroad forest motorcycle racing & obstacle navigation |
-| **14** | **Moto Racer Desert** | 📱 Portrait | Thrilling desert sand dune motorcycle racing and stunt challenge |
-| **15** | **Truck Simulator** | 🖥️ Landscape | Highway heavy cargo transport & oil tanker driving simulation |
-| **16** | **3D Truck Simulator** | 🖥️ Landscape | Euro offroad heavy trailer simulation & 3D realistic terrain driving |
-| **17** | **Modern Bus Simulator** | 🖥️ Landscape | City coach bus driving, passenger terminal pickup & highway route navigation |
-| **18** | **Modern Bus Simulator 2** | 🖥️ Landscape | Precision coach bus steering, traffic lane maneuvering & station docking |
-| **19** | **Modern Bus Simulator 3** | 🖥️ Landscape | 3D luxury bus driving master & realistic urban transit simulator challenge |
-| **20** | **Dress Up: Fashion Styler** | 📱 Portrait | Glamorous runway styling, wardrobe dress-up & accessory matching |
-| **21** | **Moto Bike** | 🖥️ Landscape | High-speed highway traffic racer motorcycle playable ad |
-| **22** | **Sniper 3D** | 🖥️ Landscape | Tactical long-range sniper scope aiming & slow-motion target elimination |
-| **23** | **Arrow** | 📱 Portrait | Mind-bending directional arrow escape & maze routing puzzle |
-| **24** | **Arrow (Variation)** | 📱 Portrait | Logical sequential path unlocking & spatial escape puzzle |
+| 01 | **Mini Car** | Landscape | Arcade Racing |
+| 02 | **Bike Stunt** | Landscape | 3D Physics Stunt |
+| 03 | **Football Multiplayer** | Portrait | Sports Physics |
+| 04 | **MeoDoku** | Portrait | Block Sudoku |
+| 05 | **Rotate Ring** | Portrait | Spatial Logic |
+| 06 | **Ludo** | Portrait | Board Strategy |
+| 07 | **One Line** | Portrait | Graph Topology |
+| 08 | **Makeup Game** | Portrait | Interactive Styling |
+| 09 | **Hunting** | Landscape | Projectile Physics |
+| 10 | **Police Car Simulator** | Landscape | Pursuit Simulation |
+| 11 | **Parking Simulator** | Landscape | Precision Driving |
+| 12 | **MRBRG** | Portrait | Highway Moto |
+| 13 | **Moto Racer Forest** | Portrait | Offroad Trail |
+| 14 | **Moto Racer Desert** | Portrait | Dune Racing |
+| 15 | **Truck Simulator** | Landscape | Heavy Freight |
+| 16 | **3D Truck Simulator** | Landscape | Terrain Rig Sim |
+| 17 | **Modern Bus Simulator** | Landscape | Transit Sim I |
+| 18 | **Modern Bus Simulator 2** | Landscape | Transit Sim II |
+| 19 | **Modern Bus Simulator 3** | Landscape | Transit Sim III |
+| 20 | **Dress Up** | Portrait | Fashion Choice |
+| 21 | **Moto Bike** | Landscape | First-Person Moto |
+| 22 | **Sniper 3D** | Landscape | Tactical Scope |
+| 23 | **Arrow** | Portrait | Directional Maze |
+| 24 | **Arrow II** | Portrait | Spatial Escape |
 
 ---
 
-## 🛡️ Architecture & Security
+## Contact
 
-- **Adaptive Device Simulator**: Desktop visitors preview playables inside hardware-styled portrait phone or widescreen landscape frames without orientation interruptions; mobile devices launch directly in true fullscreen with orientation detection.
-- **Encrypted Binary Vault (`.dat`)**: All 24 creatives are encrypted and executed via ephemeral in-memory Blob URLs with domain locking.
-
----
-
-## 👤 Author & Contact
-**Tariq Niaz** — Playable Ads & AdTech Engineer  
-📧 Email: [tariqniaz376@gmail.com](mailto:tariqniaz376@gmail.com)  
-💻 GitHub: [@Tariq-Niaz](https://github.com/Tariq-Niaz)
+**Tariq Niaz** — Playable Ads & Unity Developer  
+Email: [tariqniaz376@gmail.com](mailto:tariqniaz376@gmail.com) · GitHub: [@Tariq-Niaz](https://github.com/Tariq-Niaz)
