@@ -16,23 +16,24 @@ A curated collection of high-performance interactive playable ads developed with
 | **4** | **MeoDoku** | 📱 Portrait | Adorable cat-themed block sudoku puzzle & brain-teasing grid placement |
 | **5** | **Rotate Ring** | 📱 Portrait | Satisfying concentric circle rotation & ring unlocking brain puzzle |
 | **6** | **Ludo** | 📱 Portrait | Interactive dice roll & classic board game playable |
-| **7** | **Makeup Game: Fashion Makeover** | 📱 Portrait | Interactive beauty salon makeover & stylish fashion dress up |
-| **8** | **Hunting** | 🖥️ Landscape | Physics-driven slingshot & catapult animal target hunting |
-| **9** | **Moto Racer Forest** | 📱 Portrait | High-speed offroad forest motorcycle racing & obstacle navigation |
-| **10** | **MRBRG: Bike Racing** | 📱 Portrait | Dynamic highway moto racer bike racing and traffic dodging simulation |
-| **11** | **Moto Racer Desert** | 📱 Portrait | Thrilling desert sand dune motorcycle racing and stunt challenge |
-| **12** | **Truck Simulator** | 🖥️ Landscape | Highway heavy cargo transport & oil tanker driving simulation |
-| **13** | **3D Truck Simulator** | 🖥️ Landscape | Euro offroad heavy trailer simulation & 3D realistic terrain driving |
-| **14** | **Modern Bus Simulator** | 🖥️ Landscape | City coach bus driving, passenger terminal pickup & highway route navigation |
-| **15** | **Modern Bus Simulator 2** | 🖥️ Landscape | Precision coach bus steering, traffic lane maneuvering & station docking |
-| **16** | **Modern Bus Simulator 3** | 🖥️ Landscape | 3D luxury bus driving master & realistic urban transit simulator challenge |
-| **17** | **Dress Up: Fashion Styler** | 📱 Portrait | Glamorous runway styling, wardrobe dress-up & accessory matching |
-| **18** | **Parking Simulator** | 🖥️ Landscape | Precision sports car steering & realistic parking simulation |
-| **19** | **Moto Bike** | 🖥️ Landscape | High-speed highway traffic racer motorcycle playable ad |
-| **20** | **Police Car Simulator** | 🖥️ Landscape | Dynamic police cruiser driving, steering, and siren mission playable |
-| **21** | **Sniper 3D** | 🖥️ Landscape | Tactical long-range sniper scope aiming & slow-motion target elimination |
-| **22** | **Arrow** | 📱 Portrait | Mind-bending directional arrow escape & maze routing puzzle |
-| **23** | **Arrow (Variation)** | 📱 Portrait | Logical sequential path unlocking & spatial escape puzzle |
+| **7** | **One Line** | 📱 Portrait | Single-stroke line drawing & dot connection brain teaser puzzle |
+| **8** | **Makeup Game: Fashion Makeover** | 📱 Portrait | Interactive beauty salon makeover & stylish fashion dress up |
+| **9** | **Hunting** | 🖥️ Landscape | Physics-driven slingshot & catapult animal target hunting |
+| **10** | **Moto Racer Forest** | 📱 Portrait | High-speed offroad forest motorcycle racing & obstacle navigation |
+| **11** | **MRBRG: Bike Racing** | 📱 Portrait | Dynamic highway moto racer bike racing and traffic dodging simulation |
+| **12** | **Moto Racer Desert** | 📱 Portrait | Thrilling desert sand dune motorcycle racing and stunt challenge |
+| **13** | **Truck Simulator** | 🖥️ Landscape | Highway heavy cargo transport & oil tanker driving simulation |
+| **14** | **3D Truck Simulator** | 🖥️ Landscape | Euro offroad heavy trailer simulation & 3D realistic terrain driving |
+| **15** | **Modern Bus Simulator** | 🖥️ Landscape | City coach bus driving, passenger terminal pickup & highway route navigation |
+| **16** | **Modern Bus Simulator 2** | 🖥️ Landscape | Precision coach bus steering, traffic lane maneuvering & station docking |
+| **17** | **Modern Bus Simulator 3** | 🖥️ Landscape | 3D luxury bus driving master & realistic urban transit simulator challenge |
+| **18** | **Dress Up: Fashion Styler** | 📱 Portrait | Glamorous runway styling, wardrobe dress-up & accessory matching |
+| **19** | **Parking Simulator** | 🖥️ Landscape | Precision sports car steering & realistic parking simulation |
+| **20** | **Moto Bike** | 🖥️ Landscape | High-speed highway traffic racer motorcycle playable ad |
+| **21** | **Police Car Simulator** | 🖥️ Landscape | Dynamic police cruiser driving, steering, and siren mission playable |
+| **22** | **Sniper 3D** | 🖥️ Landscape | Tactical long-range sniper scope aiming & slow-motion target elimination |
+| **23** | **Arrow** | 📱 Portrait | Mind-bending directional arrow escape & maze routing puzzle |
+| **24** | **Arrow (Variation)** | 📱 Portrait | Logical sequential path unlocking & spatial escape puzzle |
 
 ---
 
