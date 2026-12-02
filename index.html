@@ -1141,20 +1141,35 @@
 
         <div class="filter-bar intro-anim d-4" id="filterBar">
             <div class="filter-pill-slider" id="filterSlider"></div>
-            <button type="button" class="filter-btn active" data-filter="all">All (24)</button>
+            <button type="button" class="filter-btn active" data-filter="all">All (25)</button>
             <button type="button" class="filter-btn" data-filter="portrait">Portrait (12)</button>
-            <button type="button" class="filter-btn" data-filter="landscape">Landscape (12)</button>
+            <button type="button" class="filter-btn" data-filter="landscape">Landscape (13)</button>
         </div>
     </section>
 
-    <!-- 24 Playable Ads Grid -->
+    <!-- Playable Ads Grid -->
     <div class="container" id="cardsContainer">
 
-        <!-- 1. Mini Car -->
+        <!-- 1. Driving Demo -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">1</span>Mini Car</h3>
+                    <h3><span class="card-num">1</span>Driving Demo</h3>
+                    <span class="badge landscape">Landscape</span>
+                </div>
+                <p>A police chase driving game built with Unity and Luna.</p>
+            </div>
+            <button class="play-btn" onclick="openAd('playables/vault/DrivingDemo.enc', 'landscape', 'Driving Demo')">
+                <svg class="play-icon-svg" viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play Demo</span>
+            </button>
+        </div>
+
+        <!-- 2. Mini Car -->
+        <div class="card" data-orient="landscape">
+            <div>
+                <div class="card-header">
+                    <h3><span class="card-num">2</span>Mini Car</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>Exciting arcade raceway steering &amp; endless mini car traffic driving.</p>
@@ -1165,11 +1180,11 @@
             </button>
         </div>
 
-        <!-- 2. Bike Stunt -->
+        <!-- 3. Bike Stunt -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">2</span>Bike Stunt</h3>
+                    <h3><span class="card-num">3</span>Bike Stunt</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>Extreme 3D motorcycle stunt tracks, ramp jumps &amp; physics balance challenge.</p>
@@ -1180,11 +1195,11 @@
             </button>
         </div>
 
-        <!-- 3. Football Multiplayer -->
+        <!-- 4. Football Multiplayer -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">3</span>Football Multiplayer</h3>
+                    <h3><span class="card-num">4</span>Football Multiplayer</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Competitive multiplayer penalty shootout, curve flick kicks &amp; goalkeeper duel.</p>
@@ -1195,11 +1210,11 @@
             </button>
         </div>
 
-        <!-- 4. MeoDoku -->
+        <!-- 5. MeoDoku -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">4</span>MeoDoku</h3>
+                    <h3><span class="card-num">5</span>MeoDoku</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Adorable cat-themed block sudoku puzzle &amp; brain-teasing grid placement.</p>
@@ -1210,11 +1225,11 @@
             </button>
         </div>
 
-        <!-- 5. Rotate Ring -->
+        <!-- 6. Rotate Ring -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">5</span>Rotate Ring</h3>
+                    <h3><span class="card-num">6</span>Rotate Ring</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Satisfying concentric circle rotation &amp; ring unlocking brain puzzle.</p>
@@ -1225,11 +1240,11 @@
             </button>
         </div>
 
-        <!-- 6. Ludo -->
+        <!-- 7. Ludo -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">6</span>Ludo</h3>
+                    <h3><span class="card-num">7</span>Ludo</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Interactive dice roll &amp; classic board game playable ad creative.</p>
@@ -1240,11 +1255,11 @@
             </button>
         </div>
 
-        <!-- 7. One Line -->
+        <!-- 8. One Line -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">7</span>One Line</h3>
+                    <h3><span class="card-num">8</span>One Line</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Single-stroke line drawing &amp; dot connection brain teaser puzzle.</p>
@@ -1255,11 +1270,11 @@
             </button>
         </div>
 
-        <!-- 8. Makeup Game -->
+        <!-- 9. Makeup Game -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">8</span>Makeup Game</h3>
+                    <h3><span class="card-num">9</span>Makeup Game</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Interactive beauty salon makeover &amp; stylish fashion dress up playable ad.</p>
@@ -1270,11 +1285,11 @@
             </button>
         </div>
 
-        <!-- 9. Hunting -->
+        <!-- 10. Hunting -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">9</span>Hunting</h3>
+                    <h3><span class="card-num">10</span>Hunting</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>Slingshot physics &amp; catapult animal target hunting playable ad.</p>
@@ -1285,11 +1300,11 @@
             </button>
         </div>
 
-        <!-- 10. Police Car Simulator -->
+        <!-- 11. Police Car Simulator -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">10</span>Police Car Simulator</h3>
+                    <h3><span class="card-num">11</span>Police Car Simulator</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>Dynamic police cruiser driving, steering, and siren mission playable.</p>
@@ -1300,11 +1315,11 @@
             </button>
         </div>
 
-        <!-- 11. Parking Simulator -->
+        <!-- 12. Parking Simulator -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">11</span>Parking Simulator</h3>
+                    <h3><span class="card-num">12</span>Parking Simulator</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>Precision sports car steering &amp; realistic parking simulation.</p>
@@ -1315,11 +1330,11 @@
             </button>
         </div>
 
-        <!-- 12. MRBRG -->
+        <!-- 13. MRBRG -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">12</span>MRBRG</h3>
+                    <h3><span class="card-num">13</span>MRBRG</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Dynamic highway moto racer bike racing and traffic dodging simulation.</p>
@@ -1330,11 +1345,11 @@
             </button>
         </div>
 
-        <!-- 13. Moto Racer Forest -->
+        <!-- 14. Moto Racer Forest -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">13</span>Moto Racer Forest</h3>
+                    <h3><span class="card-num">14</span>Moto Racer Forest</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>High-speed offroad forest motorcycle racing &amp; obstacle navigation.</p>
@@ -1345,11 +1360,11 @@
             </button>
         </div>
 
-        <!-- 14. Moto Racer Desert -->
+        <!-- 15. Moto Racer Desert -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">14</span>Moto Racer Desert</h3>
+                    <h3><span class="card-num">15</span>Moto Racer Desert</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Thrilling desert sand dune motorcycle racing and stunt challenge.</p>
@@ -1360,11 +1375,11 @@
             </button>
         </div>
 
-        <!-- 15. Truck Simulator -->
+        <!-- 16. Truck Simulator -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">15</span>Truck Simulator</h3>
+                    <h3><span class="card-num">16</span>Truck Simulator</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>Highway heavy cargo transport &amp; oil tanker driving simulation.</p>
@@ -1375,11 +1390,11 @@
             </button>
         </div>
 
-        <!-- 16. 3D Truck Simulator -->
+        <!-- 17. 3D Truck Simulator -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">16</span>3D Truck Simulator</h3>
+                    <h3><span class="card-num">17</span>3D Truck Simulator</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>Euro offroad heavy trailer simulation &amp; 3D realistic terrain driving.</p>
@@ -1390,11 +1405,11 @@
             </button>
         </div>
 
-        <!-- 17. Modern Bus Simulator -->
+        <!-- 18. Modern Bus Simulator -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">17</span>Modern Bus Simulator</h3>
+                    <h3><span class="card-num">18</span>Modern Bus Simulator</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>City coach bus driving, passenger terminal pickup &amp; highway route navigation.</p>
@@ -1405,11 +1420,11 @@
             </button>
         </div>
 
-        <!-- 18. Modern Bus Simulator 2 -->
+        <!-- 19. Modern Bus Simulator 2 -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">18</span>Modern Bus Simulator 2</h3>
+                    <h3><span class="card-num">19</span>Modern Bus Simulator 2</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>Precision coach bus steering, traffic lane maneuvering &amp; station docking.</p>
@@ -1420,11 +1435,11 @@
             </button>
         </div>
 
-        <!-- 19. Modern Bus Simulator 3 -->
+        <!-- 20. Modern Bus Simulator 3 -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">19</span>Modern Bus Simulator 3</h3>
+                    <h3><span class="card-num">20</span>Modern Bus Simulator 3</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>3D luxury bus driving master &amp; realistic urban transit simulator challenge.</p>
@@ -1435,11 +1450,11 @@
             </button>
         </div>
 
-        <!-- 20. Dress Up -->
+        <!-- 21. Dress Up -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">20</span>Dress Up</h3>
+                    <h3><span class="card-num">21</span>Dress Up</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Glamorous runway styling, wardrobe dress-up &amp; accessory matching.</p>
@@ -1450,11 +1465,11 @@
             </button>
         </div>
 
-        <!-- 21. Moto Bike -->
+        <!-- 22. Moto Bike -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">21</span>Moto Bike</h3>
+                    <h3><span class="card-num">22</span>Moto Bike</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>High-speed highway traffic racer motorcycle playable ad.</p>
@@ -1465,11 +1480,11 @@
             </button>
         </div>
 
-        <!-- 22. Sniper 3D -->
+        <!-- 23. Sniper 3D -->
         <div class="card" data-orient="landscape">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">22</span>Sniper 3D</h3>
+                    <h3><span class="card-num">23</span>Sniper 3D</h3>
                     <span class="badge landscape">Landscape</span>
                 </div>
                 <p>Tactical long-range sniper scope aiming &amp; slow-motion target elimination.</p>
@@ -1480,11 +1495,11 @@
             </button>
         </div>
 
-        <!-- 23. Arrow -->
+        <!-- 24. Arrow -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">23</span>Arrow</h3>
+                    <h3><span class="card-num">24</span>Arrow</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Mind-bending directional arrow escape &amp; maze routing puzzle.</p>
@@ -1495,11 +1510,11 @@
             </button>
         </div>
 
-        <!-- 24. Arrow -->
+        <!-- 25. Arrow -->
         <div class="card" data-orient="portrait">
             <div>
                 <div class="card-header">
-                    <h3><span class="card-num">24</span>Arrow</h3>
+                    <h3><span class="card-num">25</span>Arrow</h3>
                     <span class="badge portrait">Portrait</span>
                 </div>
                 <p>Logical path unlocking &amp; sequential arrow escape puzzle.</p>
@@ -1776,6 +1791,13 @@
         return bytes;
     }
 
+    async function decryptEncryptedAd(bytes) {
+        const keyBytes = Uint8Array.from(atob("Bf95EnYfsHiRLcwh5dSRCXSiq47FUi2OwA+t+3c/GbU="), c => c.charCodeAt(0));
+        const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
+        const iv = bytes.subarray(0, 12);
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, bytes.subarray(12));
+    }
+
     function isMobileDevice() {
         const ua = navigator.userAgent || '';
         const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
@@ -1818,7 +1840,10 @@
             const resp = await fetch(fetchUrl, { cache: "no-store" });
             if (!resp.ok) throw new Error("Vault fetch failed");
             const buf = await resp.arrayBuffer();
-            const decryptedBytes = decryptVault(new Uint8Array(buf));
+            const bytes = new Uint8Array(buf);
+            const decryptedBytes = adPath.endsWith(".enc")
+                ? await decryptEncryptedAd(bytes)
+                : decryptVault(bytes);
 
             if (currentBlobUrl) {
                 URL.revokeObjectURL(currentBlobUrl);
