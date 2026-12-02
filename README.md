@@ -17,7 +17,7 @@ Alongside playable development, I built a custom converter tool to prepare Unity
 
 | # | Playable Ad | Orientation | Description |
 | :---: | :--- | :---: | :--- |
-| **1** | **Driving Demo** | Landscape | A police chase driving game built with Unity and Luna |
+| **1** | **Open World Game** | Landscape | A police chase driving game built with Unity and Luna |
 | **2** | **Mini Car** | Landscape | Exciting arcade raceway steering & endless mini car traffic driving |
 | **3** | **Bike Stunt** | Landscape | Extreme 3D motorcycle stunt tracks, ramp jumps & physics balance challenge |
 | **4** | **Football Multiplayer** | Portrait | Competitive multiplayer penalty shootout, curve flick kicks & goalkeeper duel |
